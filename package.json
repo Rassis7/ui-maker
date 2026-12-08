@@ -1,0 +1,22 @@
+{
+  "name": "giro-ui-maker",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "start": "http-server . -p 4173 -a 127.0.0.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Rassis7/ui-maker.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Rassis7/ui-maker/issues"
+  },
+  "homepage": "https://github.com/Rassis7/ui-maker#readme",
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}

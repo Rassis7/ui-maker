@@ -126,11 +126,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <!-- Cabeçalho contextual -->
     <header class="px-page-margin pt-lg pb-md flex items-center justify-between gap-md bg-surface border-b border-outline">
-      <a href="../giro_acesso_e_cadastro/code.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Voltar" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface text-on-surface border border-outline transition-colors duration-state-change hover:bg-surface-container">
+      <a href="account.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Voltar" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface text-on-surface border border-outline transition-colors duration-state-change hover:bg-surface-container">
         <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_back</span>
       </a>
       <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Cadastrar veículo</span>
-      <a href="../giro_dashboard_variante_2/code.html" class="font-label text-label-md text-on-surface-variant hover:text-primary">Pular</a>
+      <a href="dashboard.html" class="font-label text-label-md text-on-surface-variant hover:text-primary">Pular</a>
     </header>
 
     <!-- Conteúdo principal unificado -->
@@ -167,7 +167,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
 
         <div class="relative rounded-lg overflow-hidden bg-surface-container-low border border-outline h-44 flex items-center justify-center">
-          <img id="photo-preview" src="https://lh3.googleusercontent.com/aida/ALJJyrCeuii9LeVjZRkSMMEDgSUtvuyzlI_JAhlI2MGH97U1q0s_iBCxlnyTEp80uhS0Y83Hvx7kfehz1L7gcXSmPLhFTQu_qGXyAMGjbQakvvElcQCLL-RdQh5TXWSKybpZe6bVBhn0iy--x-EtKqhM0Yel88my8vRVfR5-vA8D95InGra_Y9dRM6gM2wP5EQl8Usgpp7UdK8Ji61uQCZHvssiud7-c8lqV0xNBsihm1_snjWbdgBqj58Q" alt="Foto do veículo" class="w-full h-full object-cover">
+          <img id="photo-preview" src="../assets/vehicle.svg" alt="Foto do veículo" class="w-full h-full object-cover">
           <label class="cursor-pointer absolute bottom-md right-md px-md py-xs rounded-full bg-surface border border-outline font-label text-label-sm text-primary shadow-sm flex items-center gap-xs hover:bg-surface-container-low">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_camera</span>
             <span>Trocar foto</span>
@@ -234,7 +234,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var plate = document.getElementById('input-placa').value.trim().toUpperCase();
       GiroDemoState.saveVehicle({ brand: brand, model: model, version: '', year: year, plate: plate || 'BRA2E42' });
       if (Number.isFinite(km) && km >= 0) GiroDemoState.raiseCurrentKm(km);
-      window.location.href = '../giro_cadastro_conclu_do/code.html';
+      window.location.href = 'registration-complete.html';
     }
     document.getElementById('input-km').value = GiroDemoState.readCurrentKm(48500);
     updateSummary();

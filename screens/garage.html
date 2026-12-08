@@ -132,7 +132,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Garagem</h1>
           <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Seus veículos cadastrados</p>
         </div>
-        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="location.href='../giro_cadastro_do_ve_culo/code.html'" class="inline-flex items-center justify-center gap-xs px-md py-sm min-h-[40px] rounded-md bg-surface text-secondary border border-outline font-label text-label-md transition-colors duration-state-change hover:bg-secondary-container">
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="location.href='vehicle-registration.html'" class="inline-flex items-center justify-center gap-xs px-md py-sm min-h-[40px] rounded-md bg-surface text-secondary border border-outline font-label text-label-md transition-colors duration-state-change hover:bg-secondary-container">
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
           <span data-design-text-token="label-md">Novo carro</span>
         </button>
@@ -142,7 +142,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <section aria-label="Veículo principal">
         <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface rounded-xl border border-outline overflow-hidden shadow-sm flex flex-col">
           <div class="relative bg-surface-container-low h-40 w-full overflow-hidden">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCeuii9LeVjZRkSMMEDgSUtvuyzlI_JAhlI2MGH97U1q0s_iBCxlnyTEp80uhS0Y83Hvx7kfehz1L7gcXSmPLhFTQu_qGXyAMGjbQakvvElcQCLL-RdQh5TXWSKybpZe6bVBhn0iy--x-EtKqhM0Yel88my8vRVfR5-vA8D95InGra_Y9dRM6gM2wP5EQl8Usgpp7UdK8Ji61uQCZHvssiud7-c8lqV0xNBsihm1_snjWbdgBqj58Q" alt="Volkswagen T-Cross Comfortline 200 TSI 2022" class="w-full h-full object-cover object-center">
+            <img src="../assets/vehicle.svg" alt="Volkswagen T-Cross Comfortline 200 TSI 2022" class="w-full h-full object-cover object-center">
             <div class="absolute top-md left-md">
               <span data-component-id="badge-primary" data-component-type="badge" data-component-variant="primary" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-primary text-on-primary shadow-sm">
                 <span class="material-symbols-outlined text-label-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
@@ -190,11 +190,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
             <!-- Ações do veículo -->
             <div class="pt-sm border-t border-outline grid grid-cols-2 gap-sm">
-              <a href="../giro_registrar_manuten_o/code.html" class="inline-flex items-center justify-center gap-xs px-md py-sm rounded-md bg-primary text-on-primary font-label text-label-md hover:opacity-95 transition-opacity duration-state-change">
+              <a href="maintenance-entry.html" class="inline-flex items-center justify-center gap-xs px-md py-sm rounded-md bg-primary text-on-primary font-label text-label-md hover:opacity-95 transition-opacity duration-state-change">
                 <span class="material-symbols-outlined text-title-md" aria-hidden="true">build</span>
                 <span>Manutenção</span>
               </a>
-              <a href="../giro_cadastrar_abastecimento/code.html" class="inline-flex items-center justify-center gap-xs px-md py-sm rounded-md bg-surface text-secondary border border-outline font-label text-label-md hover:bg-secondary-container transition-colors duration-state-change">
+              <a href="fuel-entry.html" class="inline-flex items-center justify-center gap-xs px-md py-sm rounded-md bg-surface text-secondary border border-outline font-label text-label-md hover:bg-secondary-container transition-colors duration-state-change">
                 <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_gas_station</span>
                 <span>Abastecer</span>
               </a>
@@ -219,17 +219,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- Bottom Tab Navigation Bar -->
     <nav data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" aria-label="Navegação principal" class="sticky bottom-0 w-full z-30 bg-surface border-t border-outline pt-sm pb-xs">
       <div class="grid grid-cols-3 px-sm pb-xs">
-        <a href="../giro_dashboard_variante_2/code.html" class="flex flex-col items-center justify-center gap-xs py-xs text-on-surface-variant hover:text-on-surface">
+        <a href="dashboard.html" class="flex flex-col items-center justify-center gap-xs py-xs text-on-surface-variant hover:text-on-surface">
           <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
           <span data-design-text-token="label-sm" class="font-label text-label-sm">Início</span>
         </a>
 
-        <a href="../giro_hist_rico/code.html" class="flex flex-col items-center justify-center gap-xs py-xs text-on-surface-variant hover:text-on-surface">
+        <a href="history.html" class="flex flex-col items-center justify-center gap-xs py-xs text-on-surface-variant hover:text-on-surface">
           <span class="material-symbols-outlined text-headline-md" aria-hidden="true">history</span>
           <span data-design-text-token="label-sm" class="font-label text-label-sm">Histórico</span>
         </a>
 
-        <a href="../giro_garagem/code.html" aria-current="page" class="flex flex-col items-center justify-center gap-xs py-xs text-secondary">
+        <a href="garage.html" aria-current="page" class="flex flex-col items-center justify-center gap-xs py-xs text-secondary">
           <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">directions_car</span>
           <span data-design-text-token="label-sm" class="font-label text-label-sm">Garagem</span>
         </a>

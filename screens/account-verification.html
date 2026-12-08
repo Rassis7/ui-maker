@@ -121,7 +121,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <header class="flex flex-col gap-lg">
       <div class="flex items-center justify-between">
-        <a href="../giro_acesso_e_cadastro/code.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Voltar para acesso e cadastro" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface text-on-surface border border-outline transition-colors duration-state-change hover:bg-surface-container">
+        <a href="account.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Voltar para acesso e cadastro" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface text-on-surface border border-outline transition-colors duration-state-change hover:bg-surface-container">
           <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_back</span>
         </a>
         <div class="w-10" aria-hidden="true"></div>
@@ -207,7 +207,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (code === '1234') {
         showFeedback('Código confirmado! Redirecionando para o cadastro do veículo...', 'success');
         setTimeout(function() {
-          window.location.href = '../giro_cadastro_do_ve_culo/code.html';
+          window.location.href = 'vehicle-registration.html';
         }, 450);
       } else {
         showFeedback('Código inválido. Use 1234 para esta demonstração.', 'error');

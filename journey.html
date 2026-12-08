@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Giro — Jornada do App</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        --scale: 0.66;
+        --frame-w: 390px;
+        --frame-h: 820px;
+      }
+      body {
+        margin: 0;
+        color: #202a32;
+        background-color: #f5f7f9;
+        background-image: radial-gradient(#cbd3d9 1px, transparent 1px);
+        background-size: 20px 20px;
+        font:
+          14px/1.45 Inter,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+      }
+      header {
+        position: sticky;
+        z-index: 20;
+        top: 0;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        min-height: 58px;
+        padding: 10px 22px;
+        background: #fff;
+        border-bottom: 1px solid #e6ebef;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .mark {
+        display: grid;
+        width: 28px;
+        height: 28px;
+        place-items: center;
+        border-radius: 8px;
+        background: #173b4d;
+        color: #fff;
+        font-weight: 700;
+      }
+      .brand strong {
+        font-size: 15px;
+      }
+      .brand span {
+        color: #5a6570;
+      }
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+      }
+      .nav-tabs,
+      .zoom-tabs {
+        display: inline-flex;
+        padding: 3px;
+        border-radius: 10px;
+        background: #eff1f3;
+        border: 1px solid #e6ebef;
+        gap: 2px;
+      }
+      .nav-tabs a,
+      .zoom-tabs button {
+        border: 0;
+        background: transparent;
+        color: #5a6570;
+        font:
+          600 12px/16px Inter,
+          -apple-system,
+          sans-serif;
+        padding: 6px 11px;
+        border-radius: 7px;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .nav-tabs a.active,
+      .zoom-tabs button.active {
+        background: #fff;
+        color: #173b4d;
+        box-shadow: 0 1px 2px rgba(23, 59, 77, 0.08);
+      }
+      .cta-live {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 12px;
+        border-radius: 8px;
+        background: #173b4d;
+        color: #fff;
+        font:
+          600 12px/16px Inter,
+          -apple-system,
+          sans-serif;
+        text-decoration: none;
+      }
+      .cta-live:hover {
+        opacity: 0.94;
+      }
+
+      main {
+        max-width: 1840px;
+        margin: 0 auto;
+        padding: 24px 22px 48px;
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+      }
+      .intro {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      h1 {
+        margin: 0 0 4px;
+        font-size: 22px;
+        letter-spacing: -0.4px;
+      }
+      .intro p {
+        margin: 0;
+        color: #5a6570;
+      }
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        font-size: 12px;
+        color: #5a6570;
+      }
+      .legend span {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: #fff;
+        border: 1px solid #e6ebef;
+      }
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+      }
+
+      .stage {
+        background: rgba(255, 255, 255, 0.72);
+        border: 1px solid #dce2e7;
+        border-radius: 16px;
+        padding: 18px 20px 22px;
+        box-shadow: 0 2px 8px rgba(23, 59, 77, 0.04);
+      }
+      .stage-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 16px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid #e6ebef;
+      }
+      .stage-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .stage-badge {
+        padding: 3px 9px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.2px;
+      }
+      .badge-entry {
+        background: #e3f3ff;
+        color: #173b4d;
+      }
+      .badge-core {
+        background: #e7f7ef;
+        color: #145336;
+      }
+      .badge-action {
+        background: #fef5e5;
+        color: #6e4706;
+      }
+      .badge-brand {
+        background: #eff1f3;
+        color: #444749;
+      }
+      .stage-head h2 {
+        margin: 0;
+        font-size: 16px;
+        letter-spacing: -0.2px;
+      }
+      .stage-desc {
+        margin: 0;
+        color: #5a6570;
+        font-size: 13px;
+      }
+
+      .flow-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        overflow-x: auto;
+        padding-bottom: 8px;
+      }
+      .step-card {
+        flex: none;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .step-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        width: calc(var(--frame-w) * var(--scale));
+      }
+      .step-label {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
+      }
+      .step-num {
+        display: grid;
+        place-items: center;
+        width: 20px;
+        height: 20px;
+        border-radius: 999px;
+        background: #173b4d;
+        color: #fff;
+        font-size: 11px;
+        font-weight: 700;
+        flex: none;
+      }
+      .step-label h3 {
+        margin: 0;
+        font-size: 13px;
+        font-weight: 600;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .step-meta a {
+        flex: none;
+        color: #287ca5;
+        font-size: 12px;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .step-meta a:hover {
+        text-decoration: underline;
+      }
+      .step-note {
+        width: calc(var(--frame-w) * var(--scale));
+        font-size: 11.5px;
+        color: #5a6570;
+        min-height: 18px;
+      }
+      .frame-wrap {
+        width: calc(var(--frame-w) * var(--scale));
+        height: calc(var(--frame-h) * var(--scale));
+        border: 1px solid #d5dde3;
+        border-radius: 14px;
+        background: #fff;
+        overflow: hidden;
+        box-shadow: 0 4px 14px rgba(23, 59, 77, 0.08);
+      }
+      .frame-wrap iframe {
+        display: block;
+        width: var(--frame-w);
+        height: var(--frame-h);
+        border: 0;
+        background: #fff;
+        transform: scale(var(--scale));
+        transform-origin: top left;
+      }
+
+      .connector {
+        flex: none;
+        align-self: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        padding: 0 2px;
+        margin-top: 26px;
+        color: #287ca5;
+      }
+      .connector-arrow {
+        display: grid;
+        place-items: center;
+        width: 28px;
+        height: 28px;
+        border-radius: 999px;
+        background: #e4f3ff;
+        color: #0e3446;
+        font-weight: 700;
+        font-size: 14px;
+      }
+      .connector-text {
+        max-width: 82px;
+        text-align: center;
+        font-size: 11px;
+        line-height: 1.25;
+        color: #5a6570;
+        font-weight: 500;
+      }
+
+      .two-col {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+        gap: 24px;
+        align-items: start;
+      }
+      .branch-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 12px;
+        padding: 6px 12px;
+        border-radius: 8px;
+        background: #f5f7f9;
+        border: 1px solid #e6ebef;
+        font-size: 12px;
+        color: #202a32;
+      }
+      .branch-pill strong {
+        color: #173b4d;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <div class="mark">G</div>
+        <strong>Giro</strong><span>/</span><span>Jornada completa</span>
+      </div>
+      <div class="controls">
+        <nav class="nav-tabs" aria-label="Modo de visualização">
+          <a href="index.html">Telas separadas (11)</a>
+          <a href="journey.html" class="active" aria-current="page"
+            >Jornada completa</a
+          >
+          <a href="flow.html">Testar fluxo (Mobile)</a>
+        </nav>
+        <div class="zoom-tabs" role="group" aria-label="Escala das telas">
+          <button type="button" onclick="setScale(0.55, this)">
+            Visão geral (55%)
+          </button>
+          <button type="button" class="active" onclick="setScale(0.66, this)">
+            Compacta (66%)
+          </button>
+          <button type="button" onclick="setScale(0.85, this)">
+            Grande (85%)
+          </button>
+          <button type="button" onclick="setScale(1, this)">1:1</button>
+        </div>
+        <a class="cta-live" href="flow.html">Testar fluxo do zero →</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div>
+          <h1>Jornada ponta a ponta do aplicativo</h1>
+          <p>
+            Todas as 11 telas organizadas na sequência de uso — da primeira
+            abertura aos registros do dia a dia.
+          </p>
+        </div>
+        <div class="legend" aria-label="Legenda das etapas">
+          <span
+            ><i class="dot" style="background: #287ca5"></i>Entrada e
+            cadastro</span
+          >
+          <span
+            ><i class="dot" style="background: #32b67a"></i>Navegação principal
+            (3 abas)</span
+          >
+          <span
+            ><i class="dot" style="background: #e8a63a"></i>Fluxos do botão
+            +</span
+          >
+        </div>
+      </section>
+
+      <!-- Fase 1: Entrada -->
+      <section class="stage" aria-labelledby="stage-1">
+        <div class="stage-head">
+          <div class="stage-title">
+            <span class="stage-badge badge-entry">Etapa 1</span>
+            <h2 id="stage-1">Primeiro acesso, conta e veículo</h2>
+          </div>
+          <p class="stage-desc">
+            Fluxo linear até colocar o primeiro carro na garagem.
+          </p>
+        </div>
+
+        <div class="flow-row">
+          <article class="step-card">
+            <div class="step-meta">
+              <div class="step-label">
+                <span class="step-num">1</span>
+                <h3>Onboarding</h3>
+              </div>
+              <a href="screens/onboarding.html" target="_blank" rel="noreferrer"
+                >Abrir ↗</a
+              >
+            </div>
+            <div class="frame-wrap">
+              <iframe
+                loading="lazy"
+                title="Onboarding"
+                src="screens/onboarding.html"
+              ></iframe>
+            </div>
+            <div class="step-note">
+              3 passos introdutórios · "Pular" ou "Começar agora"
+            </div>
+          </article>
+
+          <div class="connector" aria-hidden="true">
+            <span class="connector-arrow">→</span>
+            <span class="connector-text">Começar / Pular</span>
+          </div>
+
+          <article class="step-card">
+            <div class="step-meta">
+              <div class="step-label">
+                <span class="step-num">2</span>
+                <h3>Acesso e cadastro</h3>
+              </div>
+              <a href="screens/account.html" target="_blank" rel="noreferrer"
+                >Abrir ↗</a
+              >
+            </div>
+            <div class="frame-wrap">
+              <iframe
+                loading="lazy"
+                title="Acesso e cadastro"
+                src="screens/account.html"
+              ></iframe>
+            </div>
+            <div class="step-note">Entrar (vai ao painel) ou Criar conta</div>
+          </article>
+
+          <div class="connector" aria-hidden="true">
+            <span class="connector-arrow">→</span>
+            <span class="connector-text">Criar conta</span>
+          </div>
+
+          <article class="step-card">
+            <div class="step-meta">
+              <div class="step-label">
+                <span class="step-num">3</span>
+                <h3>Verificação de conta</h3>
+              </div>
+              <a
+                href="screens/account-verification.html"
+                target="_blank"
+                rel="noreferrer"
+                >Abrir ↗</a
+              >
+            </div>
+            <div class="frame-wrap">
+              <iframe
+                loading="lazy"
+                title="Verificação de conta"
+                src="screens/account-verification.html"
+              ></iframe>
+            </div>
+            <div class="step-note">Código de 4 dígitos (demo: 1234)</div>
+          </article>
+
+          <div class="connector" aria-hidden="true">
+            <span class="connector-arrow">→</span>
+            <span class="connector-text">Código válido</span>
+          </div>
+
+          <article class="step-card">
+            <div class="step-meta">
+              <div class="step-label">
+                <span class="step-num">4</span>
+                <h3>Cadastro do veículo</h3>
+              </div>
+              <a
+                href="screens/vehicle-registration.html"
+                target="_blank"
+                rel="noreferrer"
+                >Abrir ↗</a
+              >
+            </div>
+            <div class="frame-wrap">
+              <iframe
+                loading="lazy"
+                title="Cadastro do veículo"
+                src="screens/vehicle-registration.html"
+              ></iframe>
+            </div>
+            <div class="step-note">Marca, modelo, ano, KM, placa e foto</div>
+          </article>
+
+          <div class="connector" aria-hidden="true">
+            <span class="connector-arrow">→</span>
+            <span class="connector-text">Finalizar</span>
+          </div>
+
+          <article class="step-card">
+            <div class="step-meta">
+              <div class="step-label">
+                <span class="step-num">5</span>
+                <h3>Cadastro concluído</h3>
+              </div>
+              <a
+                href="screens/registration-complete.html"
+                target="_blank"
+                rel="noreferrer"
+                >Abrir ↗</a
+              >
+            </div>
+            <div class="frame-wrap">
+              <iframe
+                loading="lazy"
+                title="Cadastro concluído"
+                src="screens/registration-complete.html"
+              ></iframe>
+            </div>
+            <div class="step-note">Confirmação → "Conhecer meu painel"</div>
+          </article>
+        </div>
+
+        <div class="branch-pill">
+          <strong>Atalho de quem já tem conta:</strong> em
+          <em>Acesso e cadastro</em>, entrar com senha ou Google leva direto ao
+          <strong>Dashboard (Etapa 2)</strong>.
+        </div>
+      </section>
+
+      <!-- Fase 2: Navegação principal -->
+      <section class="stage" aria-labelledby="stage-2">
+        <div class="stage-head">
+          <div class="stage-title">
+            <span class="stage-badge badge-core">Etapa 2</span>
+            <h2 id="stage-2">Uso diário — as 3 abas principais</h2>
+          </div>
+          <p class="stage-desc">
+            Navegação persistente na barra inferior (Início, Histórico, Garagem)
+            com estado compartilhado.
+          </p>
+        </div>
+
+        <div class="flow-row">
+          <article class="step-card">
+            <div class="step-meta">
+              <div class="step-label">
+                <span class="step-num">6</span>
+                <h3>Dashboard — variante 2</h3>
+              </div>
+              <a href="screens/dashboard.html" target="_blank" rel="noreferrer"
+                >Abrir ↗</a
+              >
+            </div>
+            <div class="frame-wrap">
+              <iframe
+                loading="lazy"
+                title="Dashboard — variante 2"
+                src="screens/dashboard.html"
+              ></iframe>
+            </div>
+            <div class="step-note">
+              Aba Início · Botão flutuante "+" abre as ações
+            </div>
+          </article>
+
+          <div class="connector" aria-hidden="true">
+            <span class="connector-arrow">⇄</span>
+            <span class="connector-text">Gastos / Ver todas / Aba</span>
+          </div>
+
+          <article class="step-card">
+            <div class="step-meta">
+              <div class="step-label">
+                <span class="step-num">7</span>
+                <h3>Histórico</h3>
+              </div>
+              <a href="screens/history.html" target="_blank" rel="noreferrer"
+                >Abrir ↗</a
+              >
+            </div>
+            <div class="frame-wrap">
+              <iframe
+                loading="lazy"
+                title="Histórico"
+                src="screens/history.html"
+              ></iframe>
+            </div>
+            <div class="step-note">
+              Aba Histórico · Gastos no mês/ano e lista
+            </div>
+          </article>
+
+          <div class="connector" aria-hidden="true">
+            <span class="connector-arrow">⇄</span>
+            <span class="connector-text">Card do carro / Aba</span>
+          </div>
+
+          <article class="step-card">
+            <div class="step-meta">
+              <div class="step-label">
+                <span class="step-num">8</span>
+                <h3>Garagem</h3>
+              </div>
+              <a href="screens/garage.html" target="_blank" rel="noreferrer"
+                >Abrir ↗</a
+              >
+            </div>
+            <div class="frame-wrap">
+              <iframe
+                loading="lazy"
+                title="Garagem"
+                src="screens/garage.html"
+              ></iframe>
+            </div>
+            <div class="step-note">
+              Aba Garagem · Ficha, FIPE e "+ Novo carro"
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Fase 3 + Identidade -->
+      <div class="two-col">
+        <section class="stage" aria-labelledby="stage-3">
+          <div class="stage-head">
+            <div class="stage-title">
+              <span class="stage-badge badge-action">Etapa 3</span>
+              <h2 id="stage-3">Ações rápidas (botão flutuante +)</h2>
+            </div>
+            <p class="stage-desc">
+              Abertas pelo botão "+" no Dashboard ou na Garagem; salvam no
+              Histórico.
+            </p>
+          </div>
+
+          <div class="flow-row">
+            <article class="step-card">
+              <div class="step-meta">
+                <div class="step-label">
+                  <span class="step-num">9</span>
+                  <h3>Registrar manutenção</h3>
+                </div>
+                <a
+                  href="screens/maintenance-entry.html"
+                  target="_blank"
+                  rel="noreferrer"
+                  >Abrir ↗</a
+                >
+              </div>
+              <div class="frame-wrap">
+                <iframe
+                  loading="lazy"
+                  title="Registrar manutenção"
+                  src="screens/maintenance-entry.html"
+                ></iframe>
+              </div>
+              <div class="step-note">
+                Serviços, revisão futura, valor e oficina
+              </div>
+            </article>
+
+            <article class="step-card">
+              <div class="step-meta">
+                <div class="step-label">
+                  <span class="step-num">10</span>
+                  <h3>Abastecimento</h3>
+                </div>
+                <a
+                  href="screens/fuel-entry.html"
+                  target="_blank"
+                  rel="noreferrer"
+                  >Abrir ↗</a
+                >
+              </div>
+              <div class="frame-wrap">
+                <iframe
+                  loading="lazy"
+                  title="Abastecimento"
+                  src="screens/fuel-entry.html"
+                ></iframe>
+              </div>
+              <div class="step-note">
+                Preço/litro, valor gasto e litros automáticos
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <script>
+      function setScale(value, btn) {
+        document.documentElement.style.setProperty("--scale", String(value));
+        document.querySelectorAll(".zoom-tabs button").forEach(function (b) {
+          b.classList.remove("active");
+        });
+        if (btn) btn.classList.add("active");
+      }
+    </script>
+  </body>
+</html>

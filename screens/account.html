@@ -126,7 +126,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- Topo: Voltar + Marca -->
     <header class="flex flex-col gap-lg">
       <div class="flex items-center justify-between">
-        <a href="../giro_onboarding/code.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Voltar para introdução" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface text-on-surface border border-outline transition-colors duration-state-change hover:bg-surface-container">
+        <a href="onboarding.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Voltar para introdução" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface text-on-surface border border-outline transition-colors duration-state-change hover:bg-surface-container">
           <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_back</span>
         </a>
         <div class="w-10" aria-hidden="true"></div>
@@ -200,7 +200,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="flex-1 h-px bg-outline"></div>
       </div>
 
-      <a href="../giro_dashboard_variante_2/code.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full py-md min-h-11 rounded-md bg-surface border border-outline font-label text-label-md text-secondary flex items-center justify-center gap-sm hover:bg-surface-container-low transition-colors duration-state-change">
+      <a href="dashboard.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full py-md min-h-11 rounded-md bg-surface border border-outline font-label text-label-md text-secondary flex items-center justify-center gap-sm hover:bg-surface-container-low transition-colors duration-state-change">
         <span class="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">account_circle</span>
         <span data-design-text-token="label-md">Continuar com Google</span>
       </a>
@@ -220,8 +220,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     function submitAuth(event) {
       event.preventDefault();
       var id = document.getElementById('identifier-input').value.trim();
-      if (authMode === 'criar') window.location.href = '../giro_verificacao_de_conta/code.html?destino=' + encodeURIComponent(id);
-      else window.location.href = '../giro_dashboard_variante_2/code.html';
+      if (authMode === 'criar') window.location.href = 'account-verification.html?destino=' + encodeURIComponent(id);
+      else window.location.href = 'dashboard.html';
     }
     function showForgotFeedback() {
       var feedback = document.getElementById('auth-feedback');

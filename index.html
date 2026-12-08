@@ -1,60 +1,373 @@
 <!doctype html>
 <html lang="pt-BR">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Giro — Telas</title>
-  <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; color: #202a32; background-color: #f5f7f9; background-image: radial-gradient(#cbd3d9 1px, transparent 1px); background-size: 20px 20px; font: 14px/1.45 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-    header { position: sticky; z-index: 2; top: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; min-height: 58px; padding: 8px 22px; background: #fff; border-bottom: 1px solid #e6ebef; }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .mark { display: grid; width: 28px; height: 28px; place-items: center; border-radius: 8px; background: #173b4d; color: #fff; font-weight: 700; }
-    header strong { font-size: 15px; }
-    header span { color: #77838d; }
-    .nav-tabs { display: inline-flex; padding: 3px; border-radius: 10px; background: #eff1f3; border: 1px solid #e6ebef; gap: 2px; }
-    .nav-tabs a { padding: 6px 11px; border-radius: 7px; color: #5a6570; font-size: 12px; font-weight: 600; text-decoration: none; }
-    .nav-tabs a.active { background: #fff; color: #173b4d; box-shadow: 0 1px 2px rgba(23, 59, 77, 0.08); }
-    main { max-width: 1440px; margin: 0 auto; padding: 28px; }
-    .intro { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
-    h1 { margin: 0 0 4px; font-size: 22px; letter-spacing: -.4px; }
-    .intro p { margin: 0; color: #77838d; }
-    .count { color: #77838d; font-size: 12px; }
-    .board { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 28px 24px; align-items: start; }
-    article { min-width: 0; }
-    .caption { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 9px; }
-    .caption h2 { overflow: hidden; margin: 0; font-size: 13px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
-    .caption a { flex: none; color: #287ca5; font-size: 12px; text-decoration: none; }
-    .caption a:hover { text-decoration: underline; }
-    .frame { overflow: hidden; height: 760px; border: 1px solid #dce2e7; border-radius: 10px; background: #fff; box-shadow: 0 2px 8px #173b4d0a; }
-    iframe { display: block; width: 100%; height: 100%; border: 0; background: #fff; }
-    @media (max-width: 600px) { main { padding: 20px 14px; } .intro { align-items: start; flex-direction: column; } .frame { height: min(760px, 82vh); } }
-  </style>
-</head>
-<body>
-  <header>
-    <div class="brand"><div class="mark">G</div><strong>Giro</strong><span>/</span><span>Telas</span></div>
-    <nav class="nav-tabs" aria-label="Modo de visualização">
-      <a href="index.html" class="active" aria-current="page">Telas separadas (11)</a>
-      <a href="jornada.html">Jornada completa</a>
-      <a href="fluxo.html">Testar fluxo (Mobile)</a>
-    </nav>
-  </header>
-  <main>
-    <div class="intro"><div><h1>Visão geral das telas</h1><p>Protótipos organizados em quadros para navegar e comparar.</p></div><div class="count">11 telas</div></div>
-    <section class="board" aria-label="Telas do Giro">
-      <article><div class="caption"><h2>Onboarding</h2><a href="giro_onboarding/code.html" target="_blank" rel="noreferrer">Abrir ↗</a></div><div class="frame"><iframe loading="lazy" title="Onboarding" src="giro_onboarding/code.html"></iframe></div></article>
-      <article><div class="caption"><h2>Acesso e cadastro</h2><a href="giro_acesso_e_cadastro/code.html" target="_blank" rel="noreferrer">Abrir ↗</a></div><div class="frame"><iframe loading="lazy" title="Acesso e cadastro" src="giro_acesso_e_cadastro/code.html"></iframe></div></article>
-      <article><div class="caption"><h2>Cadastro do veículo</h2><a href="giro_cadastro_do_ve_culo/code.html" target="_blank" rel="noreferrer">Abrir ↗</a></div><div class="frame"><iframe loading="lazy" title="Cadastro do veículo" src="giro_cadastro_do_ve_culo/code.html"></iframe></div></article>
-      <article><div class="caption"><h2>Verificação de conta</h2><a href="giro_verificacao_de_conta/code.html" target="_blank" rel="noreferrer">Abrir ↗</a></div><div class="frame"><iframe loading="lazy" title="Verificação de conta" src="giro_verificacao_de_conta/code.html"></iframe></div></article>
-      <article><div class="caption"><h2>Abastecimento</h2><a href="giro_cadastrar_abastecimento/code.html" target="_blank" rel="noreferrer">Abrir ↗</a></div><div class="frame"><iframe loading="lazy" title="Abastecimento" src="giro_cadastrar_abastecimento/code.html"></iframe></div></article>
-      <article><div class="caption"><h2>Cadastro concluído</h2><a href="giro_cadastro_conclu_do/code.html" target="_blank" rel="noreferrer">Abrir ↗</a></div><div class="frame"><iframe loading="lazy" title="Cadastro concluído" src="giro_cadastro_conclu_do/code.html"></iframe></div></article>
-      <article><div class="caption"><h2>Dashboard — variante 2</h2><a href="giro_dashboard_variante_2/code.html" target="_blank" rel="noreferrer">Abrir ↗</a></div><div class="frame"><iframe loading="lazy" title="Dashboard — variante 2" src="giro_dashboard_variante_2/code.html"></iframe></div></article>
-      <article><div class="caption"><h2>Garagem</h2><a href="giro_garagem/code.html" target="_blank" rel="noreferrer">Abrir ↗</a></div><div class="frame"><iframe loading="lazy" title="Garagem" src="giro_garagem/code.html"></iframe></div></article>
-      <article><div class="caption"><h2>Histórico</h2><a href="giro_hist_rico/code.html" target="_blank" rel="noreferrer">Abrir ↗</a></div><div class="frame"><iframe loading="lazy" title="Histórico" src="giro_hist_rico/code.html"></iframe></div></article>
-      <article><div class="caption"><h2>Registrar manutenção</h2><a href="giro_registrar_manuten_o/code.html" target="_blank" rel="noreferrer">Abrir ↗</a></div><div class="frame"><iframe loading="lazy" title="Registrar manutenção" src="giro_registrar_manuten_o/code.html"></iframe></div></article>
-      <article><div class="caption"><h2>Proposta de logotipo</h2><a href="giro_proposta_de_logotipo/code.html" target="_blank" rel="noreferrer">Abrir ↗</a></div><div class="frame"><iframe loading="lazy" title="Proposta de logotipo" src="giro_proposta_de_logotipo/code.html"></iframe></div></article>
-    </section>
-  </main>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Giro — Telas</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: #202a32;
+        background-color: #f5f7f9;
+        background-image: radial-gradient(#cbd3d9 1px, transparent 1px);
+        background-size: 20px 20px;
+        font:
+          14px/1.45 Inter,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+      }
+      header {
+        position: sticky;
+        z-index: 2;
+        top: 0;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        min-height: 58px;
+        padding: 8px 22px;
+        background: #fff;
+        border-bottom: 1px solid #e6ebef;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .mark {
+        display: grid;
+        width: 28px;
+        height: 28px;
+        place-items: center;
+        border-radius: 8px;
+        background: #173b4d;
+        color: #fff;
+        font-weight: 700;
+      }
+      header strong {
+        font-size: 15px;
+      }
+      header span {
+        color: #77838d;
+      }
+      .nav-tabs {
+        display: inline-flex;
+        padding: 3px;
+        border-radius: 10px;
+        background: #eff1f3;
+        border: 1px solid #e6ebef;
+        gap: 2px;
+      }
+      .nav-tabs a {
+        padding: 6px 11px;
+        border-radius: 7px;
+        color: #5a6570;
+        font-size: 12px;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .nav-tabs a.active {
+        background: #fff;
+        color: #173b4d;
+        box-shadow: 0 1px 2px rgba(23, 59, 77, 0.08);
+      }
+      main {
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 28px;
+      }
+      .intro {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+      h1 {
+        margin: 0 0 4px;
+        font-size: 22px;
+        letter-spacing: -0.4px;
+      }
+      .intro p {
+        margin: 0;
+        color: #77838d;
+      }
+      .count {
+        color: #77838d;
+        font-size: 12px;
+      }
+      .board {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+        gap: 28px 24px;
+        align-items: start;
+      }
+      article {
+        min-width: 0;
+      }
+      .caption {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 9px;
+      }
+      .caption h2 {
+        overflow: hidden;
+        margin: 0;
+        font-size: 13px;
+        font-weight: 600;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .caption a {
+        flex: none;
+        color: #287ca5;
+        font-size: 12px;
+        text-decoration: none;
+      }
+      .caption a:hover {
+        text-decoration: underline;
+      }
+      .frame {
+        overflow: hidden;
+        height: 760px;
+        border: 1px solid #dce2e7;
+        border-radius: 10px;
+        background: #fff;
+        box-shadow: 0 2px 8px #173b4d0a;
+      }
+      iframe {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        background: #fff;
+      }
+      @media (max-width: 600px) {
+        main {
+          padding: 20px 14px;
+        }
+        .intro {
+          align-items: start;
+          flex-direction: column;
+        }
+        .frame {
+          height: min(760px, 82vh);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <div class="mark">G</div>
+        <strong>Giro</strong><span>/</span><span>Telas</span>
+      </div>
+      <nav class="nav-tabs" aria-label="Modo de visualização">
+        <a href="index.html" class="active" aria-current="page"
+          >Telas separadas (11)</a
+        >
+        <a href="journey.html">Jornada completa</a>
+        <a href="flow.html">Testar fluxo (Mobile)</a>
+      </nav>
+    </header>
+    <main>
+      <div class="intro">
+        <div>
+          <h1>Visão geral das telas</h1>
+          <p>Protótipos organizados em quadros para navegar e comparar.</p>
+        </div>
+        <div class="count">11 telas</div>
+      </div>
+      <section class="board" aria-label="Telas do Giro">
+        <article>
+          <div class="caption">
+            <h2>Onboarding</h2>
+            <a href="screens/onboarding.html" target="_blank" rel="noreferrer"
+              >Abrir ↗</a
+            >
+          </div>
+          <div class="frame">
+            <iframe
+              loading="lazy"
+              title="Onboarding"
+              src="screens/onboarding.html"
+            ></iframe>
+          </div>
+        </article>
+        <article>
+          <div class="caption">
+            <h2>Acesso e cadastro</h2>
+            <a href="screens/account.html" target="_blank" rel="noreferrer"
+              >Abrir ↗</a
+            >
+          </div>
+          <div class="frame">
+            <iframe
+              loading="lazy"
+              title="Acesso e cadastro"
+              src="screens/account.html"
+            ></iframe>
+          </div>
+        </article>
+        <article>
+          <div class="caption">
+            <h2>Cadastro do veículo</h2>
+            <a
+              href="screens/vehicle-registration.html"
+              target="_blank"
+              rel="noreferrer"
+              >Abrir ↗</a
+            >
+          </div>
+          <div class="frame">
+            <iframe
+              loading="lazy"
+              title="Cadastro do veículo"
+              src="screens/vehicle-registration.html"
+            ></iframe>
+          </div>
+        </article>
+        <article>
+          <div class="caption">
+            <h2>Verificação de conta</h2>
+            <a
+              href="screens/account-verification.html"
+              target="_blank"
+              rel="noreferrer"
+              >Abrir ↗</a
+            >
+          </div>
+          <div class="frame">
+            <iframe
+              loading="lazy"
+              title="Verificação de conta"
+              src="screens/account-verification.html"
+            ></iframe>
+          </div>
+        </article>
+        <article>
+          <div class="caption">
+            <h2>Abastecimento</h2>
+            <a href="screens/fuel-entry.html" target="_blank" rel="noreferrer"
+              >Abrir ↗</a
+            >
+          </div>
+          <div class="frame">
+            <iframe
+              loading="lazy"
+              title="Abastecimento"
+              src="screens/fuel-entry.html"
+            ></iframe>
+          </div>
+        </article>
+        <article>
+          <div class="caption">
+            <h2>Cadastro concluído</h2>
+            <a
+              href="screens/registration-complete.html"
+              target="_blank"
+              rel="noreferrer"
+              >Abrir ↗</a
+            >
+          </div>
+          <div class="frame">
+            <iframe
+              loading="lazy"
+              title="Cadastro concluído"
+              src="screens/registration-complete.html"
+            ></iframe>
+          </div>
+        </article>
+        <article>
+          <div class="caption">
+            <h2>Dashboard — variante 2</h2>
+            <a href="screens/dashboard.html" target="_blank" rel="noreferrer"
+              >Abrir ↗</a
+            >
+          </div>
+          <div class="frame">
+            <iframe
+              loading="lazy"
+              title="Dashboard — variante 2"
+              src="screens/dashboard.html"
+            ></iframe>
+          </div>
+        </article>
+        <article>
+          <div class="caption">
+            <h2>Garagem</h2>
+            <a href="screens/garage.html" target="_blank" rel="noreferrer"
+              >Abrir ↗</a
+            >
+          </div>
+          <div class="frame">
+            <iframe
+              loading="lazy"
+              title="Garagem"
+              src="screens/garage.html"
+            ></iframe>
+          </div>
+        </article>
+        <article>
+          <div class="caption">
+            <h2>Histórico</h2>
+            <a href="screens/history.html" target="_blank" rel="noreferrer"
+              >Abrir ↗</a
+            >
+          </div>
+          <div class="frame">
+            <iframe
+              loading="lazy"
+              title="Histórico"
+              src="screens/history.html"
+            ></iframe>
+          </div>
+        </article>
+        <article>
+          <div class="caption">
+            <h2>Registrar manutenção</h2>
+            <a
+              href="screens/maintenance-entry.html"
+              target="_blank"
+              rel="noreferrer"
+              >Abrir ↗</a
+            >
+          </div>
+          <div class="frame">
+            <iframe
+              loading="lazy"
+              title="Registrar manutenção"
+              src="screens/maintenance-entry.html"
+            ></iframe>
+          </div>
+        </article>
+        <article>
+          <div class="caption">
+            <h2>Proposta de logotipo</h2>
+            <a
+              href="screens/brand-proposal.html"
+              target="_blank"
+              rel="noreferrer"
+              >Abrir ↗</a
+            >
+          </div>
+          <div class="frame">
+            <iframe
+              loading="lazy"
+              title="Proposta de logotipo"
+              src="screens/brand-proposal.html"
+            ></iframe>
+          </div>
+        </article>
+      </section>
+    </main>
+  </body>
 </html>

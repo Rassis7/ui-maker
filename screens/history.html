@@ -132,7 +132,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Histórico</h1>
           <p id="history-vehicle-subtitle" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Cuidados e gastos do T-Cross</p>
         </div>
-        <a href="../giro_registrar_manuten_o/code.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-xs px-md py-sm min-h-[40px] rounded-md bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change hover:opacity-95">
+        <a href="maintenance-entry.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-xs px-md py-sm min-h-[40px] rounded-md bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change hover:opacity-95">
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
           <span data-design-text-token="label-md">Registrar</span>
         </a>
@@ -250,17 +250,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- Bottom Tab Navigation Bar -->
     <nav data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" aria-label="Navegação principal" class="sticky bottom-0 w-full z-30 bg-surface border-t border-outline pt-sm pb-xs">
       <div class="grid grid-cols-3 px-sm pb-xs">
-        <a href="../giro_dashboard_variante_2/code.html" class="flex flex-col items-center justify-center gap-xs py-xs text-on-surface-variant hover:text-on-surface">
+        <a href="dashboard.html" class="flex flex-col items-center justify-center gap-xs py-xs text-on-surface-variant hover:text-on-surface">
           <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
           <span data-design-text-token="label-sm" class="font-label text-label-sm">Início</span>
         </a>
 
-        <a href="../giro_hist_rico/code.html" aria-current="page" class="flex flex-col items-center justify-center gap-xs py-xs text-secondary">
+        <a href="history.html" aria-current="page" class="flex flex-col items-center justify-center gap-xs py-xs text-secondary">
           <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">history</span>
           <span data-design-text-token="label-sm" class="font-label text-label-sm">Histórico</span>
         </a>
 
-        <a href="../giro_garagem/code.html" class="flex flex-col items-center justify-center gap-xs py-xs text-on-surface-variant hover:text-on-surface">
+        <a href="garage.html" class="flex flex-col items-center justify-center gap-xs py-xs text-on-surface-variant hover:text-on-surface">
           <span class="material-symbols-outlined text-headline-md" aria-hidden="true">directions_car</span>
           <span data-design-text-token="label-sm" class="font-label text-label-sm">Garagem</span>
         </a>
@@ -288,7 +288,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         };
       }
       sessionStorage.setItem('giro.demo.selectedMaintenance', JSON.stringify(rec));
-      window.location.href = '../giro_registrar_manuten_o/code.html';
+      window.location.href = 'maintenance-entry.html';
     }
 
     function createHistoryCard(rec) {
