@@ -1,1 +1,0 @@
-../../../giro-demo-state.js
