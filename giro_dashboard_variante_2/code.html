@@ -1,0 +1,448 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Giro — Dashboard (Variante 2)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#173B4D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E3F3FF',
+        'on-primary-container': '#173B4D',
+        'secondary': '#287CA5',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E4F3FF',
+        'on-secondary-container': '#0E3446',
+        'accent': '#32B67A',
+        'on-accent': '#0D2B1D',
+        'accent-container': '#E7F7EF',
+        'on-accent-container': '#145336',
+        'warning': '#E8A63A',
+        'on-warning': '#202A32',
+        'warning-container': '#FEF5E5',
+        'on-warning-container': '#6E4706',
+        'danger': '#D95D5D',
+        'on-danger': '#171F25',
+        'danger-container': '#FBECEC',
+        'on-danger-container': '#7A1F1F',
+        'background': '#F5F7F9',
+        'on-background': '#202A32',
+        'surface': '#FFFFFF',
+        'on-surface': '#202A32',
+        'on-surface-variant': '#5A6570',
+        'surface-container-low': '#F5F7F9',
+        'surface-container': '#EFF1F3',
+        'surface-container-high': '#E6EBEF',
+        'neutral-container': '#EFF1F3',
+        'on-neutral-container': '#444749',
+        'outline': '#E6EBEF',
+        'outline-strong': '#C2C7CC',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'section': '28px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'metric': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'metric-lg': ['22px', { lineHeight: '26px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'metric-md': ['16px', { lineHeight: '20px', letterSpacing: '-0.2px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased">
+  <div id="app-shell" class="min-h-screen w-full max-w-[390px] mx-auto bg-background flex flex-col relative" data-stitch-vh="min-h-screen===min-h-screen">
+
+    <main class="flex-1 flex flex-col gap-md px-page-margin pt-md pb-24">
+
+      <!-- Cabeçalho -->
+      <header class="flex items-center justify-between gap-md">
+        <div class="flex items-center gap-sm">
+          <div class="w-9 h-9 rounded-md bg-primary flex items-center justify-center shrink-0 shadow-sm" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M38.5 17.5C35.8 11.3 29.7 7 22.5 7C12.8 7 5 14.8 5 24.5C5 34.2 12.8 42 22.5 42C31.2 42 38.4 35.7 39.8 27.4C40.1 25.6 38.7 24 36.9 24H24.5" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round"></path>
+              <path d="M24.5 24H37" stroke="#85CFFC" stroke-width="5.5" stroke-linecap="round"></path>
+              <circle cx="38.5" cy="14.5" r="4.5" fill="#32B67A"></circle>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface leading-tight">Olá, Otávio!</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Vamos cuidar do seu carro?</p>
+          </div>
+        </div>
+
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" onclick="openSheet(&#39;sheet-notificacoes&#39;)" aria-label="Notificações: 2 pendentes" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface text-on-surface border border-outline transition-colors duration-state-change hover:bg-surface-container active:scale-[0.96] focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-xs -right-xs inline-flex items-center justify-center min-w-5 h-5 px-xs rounded-full bg-danger text-white ring-2 ring-background">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">2</span>
+          </span>
+        </button>
+      </header>
+
+      <!-- Layout Variante 2: Veículo principal no topo -->
+      <section aria-label="Veículo principal">
+        <div class="bg-surface rounded-xl border border-outline p-md shadow-sm flex flex-col gap-md">
+          <a href="../giro_garagem/code.html" class="flex items-center justify-between gap-md">
+            <div class="flex items-center gap-md min-w-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCeuii9LeVjZRkSMMEDgSUtvuyzlI_JAhlI2MGH97U1q0s_iBCxlnyTEp80uhS0Y83Hvx7kfehz1L7gcXSmPLhFTQu_qGXyAMGjbQakvvElcQCLL-RdQh5TXWSKybpZe6bVBhn0iy--x-EtKqhM0Yel88my8vRVfR5-vA8D95InGra_Y9dRM6gM2wP5EQl8Usgpp7UdK8Ji61uQCZHvssiud7-c8lqV0xNBsihm1_snjWbdgBqj58Q" alt="Volkswagen T-Cross Comfortline 200 TSI 2022" class="w-16 h-14 rounded-DEFAULT object-cover shrink-0 bg-surface-container-low">
+              <div class="flex flex-col min-w-0">
+                <div class="flex items-center gap-xs">
+                  <h2 id="dashboard-vehicle-name" data-design-text-token="title-md" class="font-headline text-title-md text-on-surface leading-snug">Volkswagen T-Cross</h2>
+                </div>
+                <p id="dashboard-vehicle-sub" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Comfortline 200 TSI · 2022</p>
+                <span id="dashboard-km" data-design-text-token="metric-md" class="font-metric text-metric-md text-primary tabular-nums mt-xs">48.500 km</span>
+              </div>
+            </div>
+            <span data-component-id="badge-primary" data-component-type="badge" data-component-variant="primary" class="self-start inline-flex items-center gap-xs px-sm py-xs rounded-full bg-primary text-on-primary shrink-0">
+              <span class="material-symbols-outlined text-label-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Principal</span>
+            </span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Layout Variante 2: Resumo de Gastos + Cuidados em barra unificada -->
+      <section aria-label="Seus gastos">
+        <a href="../giro_hist_rico/code.html" class="bg-surface rounded-xl border border-outline px-md py-sm flex items-center justify-between gap-md transition-colors duration-state-change hover:bg-surface-container-low">
+          <div class="flex items-center gap-sm">
+            <span class="material-symbols-outlined text-title-lg text-secondary" aria-hidden="true">payments</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Gastos no mês:</span>
+            <span id="dashboard-month-spend" data-design-text-token="metric-md" class="font-headline text-metric-md text-on-surface tabular-nums">R$ 680,00</span>
+          </div>
+          <span class="inline-flex items-center gap-xs text-secondary font-label text-label-md shrink-0">
+            <span data-design-text-token="label-md">Detalhes</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+          </span>
+        </a>
+      </section>
+
+      <!-- Cuidados com seu carro: lista horizontal compacta -->
+      <section aria-labelledby="heading-cuidados" class="flex flex-col gap-xs">
+        <div class="flex items-baseline justify-between gap-sm">
+          <h2 id="heading-cuidados" data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Cuidados com seu carro</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">9 itens</span>
+        </div>
+
+        <div class="grid grid-cols-4 gap-xs">
+          <a href="../giro_hist_rico/code.html" class="bg-surface rounded-lg border border-outline p-sm flex flex-col items-center text-center gap-xs transition-colors duration-state-change hover:bg-surface-container-low">
+            <div class="w-7 h-7 rounded-full bg-accent-container text-on-accent-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+            </div>
+            <span data-design-text-token="metric-md" class="font-headline text-metric-md text-on-surface tabular-nums leading-none">4</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Em dia</span>
+          </a>
+
+          <a href="../giro_hist_rico/code.html" class="bg-surface rounded-lg border border-outline p-sm flex flex-col items-center text-center gap-xs transition-colors duration-state-change hover:bg-surface-container-low">
+            <div class="w-7 h-7 rounded-full bg-warning-container text-on-warning-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">schedule</span>
+            </div>
+            <span data-design-text-token="metric-md" class="font-headline text-metric-md text-on-surface tabular-nums leading-none">2</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Próximas</span>
+          </a>
+
+          <a href="../giro_hist_rico/code.html" class="bg-surface rounded-lg border border-outline p-sm flex flex-col items-center text-center gap-xs transition-colors duration-state-change hover:bg-surface-container-low">
+            <div class="w-7 h-7 rounded-full bg-danger-container text-on-danger-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">error</span>
+            </div>
+            <span data-design-text-token="metric-md" class="font-headline text-metric-md text-on-surface tabular-nums leading-none">0</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Vencidas</span>
+          </a>
+
+          <a href="../giro_hist_rico/code.html" class="bg-surface rounded-lg border border-outline p-sm flex flex-col items-center text-center gap-xs transition-colors duration-state-change hover:bg-surface-container-low">
+            <div class="w-7 h-7 rounded-full bg-neutral-container text-on-neutral-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">help</span>
+            </div>
+            <span data-design-text-token="metric-md" class="font-headline text-metric-md text-on-surface tabular-nums leading-none">3</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Sem reg.</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Próximos cuidados em cards separados -->
+      <section aria-labelledby="heading-proximos" class="flex flex-col gap-xs">
+        <div class="flex items-center justify-between gap-sm">
+          <h2 id="heading-proximos" data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Próximos cuidados</h2>
+          <a href="../giro_hist_rico/code.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-sm py-xs rounded-md bg-surface text-secondary border border-outline font-label text-label-sm shrink-0 transition-colors duration-state-change hover:bg-secondary-container">
+            <span data-design-text-token="label-sm">Ver todas</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-xs">
+          <button type="button" onclick="openItemDetail(&#39;Troca de óleo&#39;, &#39;Próxima&#39;, &#39;Próxima em 1.500 km&#39;, &#39;warning&#39;, &#39;Recomendada a cada 10.000 km ou 12 meses para proteger o motor TSI.&#39;)" class="w-full bg-surface rounded-xl border border-outline px-md py-sm flex items-center justify-between gap-md text-left hover:bg-surface-container-low transition-colors duration-state-change">
+            <div class="flex items-center gap-md min-w-0">
+              <div class="w-8 h-8 rounded-DEFAULT bg-warning-container text-on-warning-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">oil_barrel</span>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Troca de óleo</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums">Próxima em 1.500 km</span>
+              </div>
+            </div>
+            <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" class="px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm shrink-0">Próxima</span>
+          </button>
+
+          <button type="button" onclick="openItemDetail(&#39;Filtro de ar&#39;, &#39;Sem registro&#39;, &#39;Sem histórico cadastrado&#39;, &#39;neutral&#39;, &#39;Não há registro anterior. Vale conferir na próxima ida à oficina.&#39;)" class="w-full bg-surface rounded-xl border border-outline px-md py-sm flex items-center justify-between gap-md text-left hover:bg-surface-container-low transition-colors duration-state-change">
+            <div class="flex items-center gap-md min-w-0">
+              <div class="w-8 h-8 rounded-DEFAULT bg-neutral-container text-on-neutral-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">air</span>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Filtro de ar</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Sem histórico cadastrado</span>
+              </div>
+            </div>
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="px-sm py-xs rounded-full bg-neutral-container text-on-neutral-container font-label text-label-sm shrink-0">Sem registro</span>
+          </button>
+
+          <button type="button" onclick="openItemDetail(&#39;Alinhamento&#39;, &#39;Próxima&#39;, &#39;Lembrete em 60 dias&#39;, &#39;warning&#39;, &#39;Mantém a direção estável e evita desgaste irregular dos pneus.&#39;)" class="w-full bg-surface rounded-xl border border-outline px-md py-sm flex items-center justify-between gap-md text-left hover:bg-surface-container-low transition-colors duration-state-change">
+            <div class="flex items-center gap-md min-w-0">
+              <div class="w-8 h-8 rounded-DEFAULT bg-warning-container text-on-warning-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">tire_repair</span>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Alinhamento</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums">Lembrete em 60 dias</span>
+              </div>
+            </div>
+            <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" class="px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm shrink-0">Próxima</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Tab Navigation Bar -->
+    <nav data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" aria-label="Navegação principal" class="sticky bottom-0 w-full z-30 bg-surface border-t border-outline pt-sm pb-xs">
+      <div class="grid grid-cols-3 px-sm pb-xs">
+        <a href="../giro_dashboard_variante_2/code.html" aria-current="page" class="flex flex-col items-center justify-center gap-xs py-xs text-secondary">
+          <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Início</span>
+        </a>
+        <a href="../giro_hist_rico/code.html" class="flex flex-col items-center justify-center gap-xs py-xs text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">history</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Histórico</span>
+        </a>
+        <a href="../giro_garagem/code.html" class="flex flex-col items-center justify-center gap-xs py-xs text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">directions_car</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Garagem</span>
+        </a>
+      </div>
+      <div class="w-28 h-1 rounded-full bg-outline-strong mx-auto mt-xs mb-xs" aria-hidden="true"></div>
+    </nav>
+
+    <!-- Botão flutuante com ações rápidas (Speed Dial) -->
+    <div id="fab-backdrop" onclick="closeFabMenu()" class="hidden fixed inset-0 bg-on-surface/30 z-30 transition-opacity duration-surface-enter"></div>
+    <div id="fab-container" class="fixed bottom-[76px] left-1/2 -translate-x-1/2 w-full max-w-[390px] px-page-margin flex flex-col items-end gap-md pointer-events-none z-40">
+      <div id="fab-menu" role="menu" aria-label="Ações rápidas" class="hidden opacity-0 translate-y-2 scale-95 flex flex-col items-end gap-sm transition-all duration-surface-enter ease-surface-enter pointer-events-auto">
+        <a href="../giro_cadastrar_abastecimento/code.html" role="menuitem" class="group flex items-center gap-sm focus:outline-none">
+          <span class="px-md py-xs rounded-full bg-surface text-on-surface border border-outline shadow-md font-label text-label-md group-hover:bg-surface-container-low transition-colors duration-state-change">Abastecer</span>
+          <span class="w-11 h-11 rounded-full bg-surface text-secondary border border-outline shadow-md flex items-center justify-center transition-transform duration-state-change group-hover:scale-105 group-active:scale-95">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">local_gas_station</span>
+          </span>
+        </a>
+        <a href="../giro_registrar_manuten_o/code.html" role="menuitem" class="group flex items-center gap-sm focus:outline-none">
+          <span class="px-md py-xs rounded-full bg-surface text-on-surface border border-outline shadow-md font-label text-label-md group-hover:bg-surface-container-low transition-colors duration-state-change">Registrar manutenção</span>
+          <span class="w-11 h-11 rounded-full bg-secondary text-on-secondary shadow-md flex items-center justify-center transition-transform duration-state-change group-hover:scale-105 group-active:scale-95">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">build</span>
+          </span>
+        </a>
+      </div>
+
+      <button id="fab-toggle" type="button" onclick="toggleFabMenu()" aria-expanded="false" aria-controls="fab-menu" aria-label="Abrir ações rápidas" class="pointer-events-auto w-14 h-14 rounded-full bg-primary text-on-primary shadow-lg flex items-center justify-center transition-all duration-surface-enter ease-surface-enter hover:opacity-95 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary">
+        <span id="fab-icon" class="material-symbols-outlined text-headline-md transition-transform duration-surface-enter ease-surface-enter" aria-hidden="true">add</span>
+      </button>
+    </div>
+
+    <!-- Modais rápidos -->
+    <div id="sheet-backdrop" onclick="closeAllSheets()" class="hidden fixed inset-0 bg-on-surface/40 z-50"></div>
+    <div id="sheet-item" role="dialog" aria-modal="true" class="hidden fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] bg-surface rounded-t-xl border-t border-outline p-xl z-[60]">
+      <div class="flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h3 id="item-modal-title" class="font-headline text-title-lg text-on-surface">Item</h3>
+          <button type="button" onclick="closeAllSheets()" aria-label="Fechar" class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-on-surface">
+            <span class="material-symbols-outlined text-title-lg">close</span>
+          </button>
+        </div>
+        <span id="item-modal-status" class="self-start px-sm py-xs rounded-full font-label text-label-sm">Status</span>
+        <p id="item-modal-due" class="font-title text-title-md text-on-surface"></p>
+        <p id="item-modal-desc" class="font-body text-body-md text-on-surface-variant text-pretty"></p>
+        <a href="../giro_registrar_manuten_o/code.html" class="w-full py-md rounded-md bg-primary text-on-primary font-label text-label-lg text-center">Registrar este serviço</a>
+      </div>
+    </div>
+    <div id="sheet-notificacoes" role="dialog" aria-modal="true" class="hidden fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] bg-surface rounded-t-xl border-t border-outline p-xl z-[60]">
+      <div class="flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h3 class="font-headline text-title-lg text-on-surface">Notificações</h3>
+          <button type="button" onclick="closeAllSheets()" aria-label="Fechar" class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-on-surface">
+            <span class="material-symbols-outlined text-title-lg">close</span>
+          </button>
+        </div>
+        <div class="flex flex-col gap-sm">
+          <div class="p-md rounded-lg bg-warning-container/60 border border-outline">
+            <p class="font-title text-title-md text-on-surface">Troca de óleo se aproximando</p>
+            <p class="font-body text-body-md text-on-surface-variant">Faltam cerca de 1.500 km para a próxima troca.</p>
+          </div>
+          <div class="p-md rounded-lg bg-surface-container-low border border-outline">
+            <p class="font-title text-title-md text-on-surface">Complete seu histórico</p>
+            <p class="font-body text-body-md text-on-surface-variant">Você tem 3 itens sem histórico cadastrado.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <script src="../giro-demo-state.js"></script>
+  <script>
+    var activeTrigger = null;
+    (function hydrateDashboard() {
+      var vehicle = GiroDemoState.readVehicle({ brand: 'Volkswagen', model: 'T-Cross', version: 'Comfortline 200 TSI', year: '2022' });
+      document.getElementById('dashboard-vehicle-name').textContent = vehicle.brand + ' ' + vehicle.model;
+      document.getElementById('dashboard-vehicle-sub').textContent = [vehicle.version, vehicle.year].filter(Boolean).join(' · ');
+      document.getElementById('dashboard-km').textContent = GiroDemoState.readCurrentKm(48500).toLocaleString('pt-BR') + ' km';
+      var extraMonth = GiroDemoState.readRecords().reduce(function(sum, r) {
+        return r.category === 'realizadas' && String(r.date || '').indexOf('2026-12') === 0 ? sum + (Number(r.amount) || 0) : sum;
+      }, 0);
+      document.getElementById('dashboard-month-spend').textContent = (680 + extraMonth).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    })();
+    function toggleFabMenu() {
+      var menu = document.getElementById('fab-menu');
+      if (menu.classList.contains('hidden')) openFabMenu();
+      else closeFabMenu();
+    }
+    function openFabMenu() {
+      var menu = document.getElementById('fab-menu');
+      var backdrop = document.getElementById('fab-backdrop');
+      var toggle = document.getElementById('fab-toggle');
+      var icon = document.getElementById('fab-icon');
+      backdrop.classList.remove('hidden');
+      menu.classList.remove('hidden');
+      requestAnimationFrame(function() {
+        menu.classList.remove('opacity-0', 'translate-y-2', 'scale-95');
+        menu.classList.add('opacity-100', 'translate-y-0', 'scale-100');
+      });
+      icon.classList.add('rotate-45');
+      toggle.setAttribute('aria-expanded', 'true');
+      toggle.setAttribute('aria-label', 'Fechar ações rápidas');
+    }
+    function closeFabMenu(skipFocus) {
+      var menu = document.getElementById('fab-menu');
+      if (menu.classList.contains('hidden')) return;
+      var backdrop = document.getElementById('fab-backdrop');
+      var toggle = document.getElementById('fab-toggle');
+      var icon = document.getElementById('fab-icon');
+      backdrop.classList.add('hidden');
+      menu.classList.add('hidden', 'opacity-0', 'translate-y-2', 'scale-95');
+      menu.classList.remove('opacity-100', 'translate-y-0', 'scale-100');
+      icon.classList.remove('rotate-45');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Abrir ações rápidas');
+      if (!skipFocus) toggle.focus();
+    }
+    function openSheet(id) {
+      closeFabMenu(true);
+      activeTrigger = document.activeElement;
+      closeAllSheets(true);
+      document.getElementById('sheet-backdrop').classList.remove('hidden');
+      var sheet = document.getElementById(id);
+      sheet.classList.remove('hidden');
+      var closeBtn = sheet.querySelector('button');
+      if (closeBtn) closeBtn.focus();
+    }
+    function closeAllSheets(skipFocus) {
+      document.getElementById('sheet-backdrop').classList.add('hidden');
+      ['sheet-item', 'sheet-notificacoes'].forEach(function(id) {
+        document.getElementById(id).classList.add('hidden');
+      });
+      if (!skipFocus && activeTrigger && typeof activeTrigger.focus === 'function') activeTrigger.focus();
+    }
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeFabMenu();
+        closeAllSheets();
+      }
+    });
+    function openItemDetail(title, status, due, tone, desc) {
+      document.getElementById('item-modal-title').textContent = title;
+      var statusEl = document.getElementById('item-modal-status');
+      statusEl.textContent = status;
+      statusEl.className = 'self-start px-sm py-xs rounded-full font-label text-label-sm ' +
+        (tone === 'warning' ? 'bg-warning-container text-on-warning-container' : 'bg-neutral-container text-on-neutral-container');
+      document.getElementById('item-modal-due').textContent = due;
+      document.getElementById('item-modal-desc').textContent = desc;
+      openSheet('sheet-item');
+    }
+  </script>
+
+
+</body></html>

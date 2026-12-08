@@ -1,0 +1,254 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Giro — Abastecimento</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#173B4D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E3F3FF',
+        'on-primary-container': '#173B4D',
+        'secondary': '#287CA5',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E4F3FF',
+        'on-secondary-container': '#0E3446',
+        'accent': '#32B67A',
+        'on-accent': '#0D2B1D',
+        'accent-container': '#E7F7EF',
+        'on-accent-container': '#145336',
+        'warning': '#E8A63A',
+        'on-warning': '#202A32',
+        'warning-container': '#FEF5E5',
+        'on-warning-container': '#6E4706',
+        'danger': '#D95D5D',
+        'on-danger': '#171F25',
+        'danger-container': '#FBECEC',
+        'on-danger-container': '#7A1F1F',
+        'background': '#F5F7F9',
+        'on-background': '#202A32',
+        'surface': '#FFFFFF',
+        'on-surface': '#202A32',
+        'on-surface-variant': '#5A6570',
+        'surface-container-low': '#F5F7F9',
+        'surface-container': '#EFF1F3',
+        'surface-container-high': '#E6EBEF',
+        'neutral-container': '#EFF1F3',
+        'on-neutral-container': '#444749',
+        'outline': '#E6EBEF',
+        'outline-strong': '#C2C7CC',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'section': '28px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'metric': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'metric-lg': ['22px', { lineHeight: '26px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'metric-md': ['16px', { lineHeight: '20px', letterSpacing: '-0.2px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased">
+  <div id="app-shell" class="min-h-screen w-full max-w-[390px] mx-auto bg-background flex flex-col" data-stitch-vh="min-h-screen===min-h-screen">
+
+    <header class="px-page-margin pt-lg pb-md flex items-center justify-between gap-md bg-surface border-b border-outline">
+      <div class="flex items-center gap-md">
+        <a href="../giro_dashboard_variante_2/code.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Voltar para o Início" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface text-on-surface border border-outline transition-colors duration-state-change hover:bg-surface-container">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex flex-col">
+          <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface leading-tight">Registrar abastecimento</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums">
+            <span id="vehicle-label">Volkswagen T-Cross</span> · <span id="current-km">48.500 km</span>
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-lg px-page-margin pt-lg pb-xl">
+      <form id="fuel-form" class="flex flex-col gap-md">
+        <div class="bg-surface rounded-xl border border-outline p-lg flex flex-col gap-md shadow-sm">
+          <div class="grid grid-cols-2 gap-md">
+            <label class="flex flex-col gap-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Data</span>
+              <input id="fuel-date" type="date" value="2026-12-08" class="w-full rounded-DEFAULT border border-outline bg-surface px-md py-md font-body text-body-md text-on-surface tabular-nums focus:border-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            </label>
+            <label class="flex flex-col gap-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Quilometragem</span>
+              <input id="fuel-km" type="number" min="0" value="48500" inputmode="numeric" required class="w-full rounded-DEFAULT border border-outline bg-surface px-md py-md font-body text-body-lg text-on-surface tabular-nums focus:border-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            </label>
+          </div>
+
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Preço por litro (R$)</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined absolute left-md text-on-surface-variant text-title-lg">local_gas_station</span>
+              <input id="fuel-price" type="number" min="0.01" step="0.01" value="5.89" inputmode="decimal" required class="w-full rounded-DEFAULT border border-outline bg-surface pl-10 pr-md py-md font-body text-body-lg text-on-surface tabular-nums focus:border-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            </div>
+          </label>
+
+          <div class="grid grid-cols-2 gap-md">
+            <label class="flex flex-col gap-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Valor gasto (R$)</span>
+              <input id="fuel-total" type="number" min="0.01" step="0.01" placeholder="250.00" inputmode="decimal" class="w-full rounded-DEFAULT border border-outline bg-surface px-md py-md font-body text-body-lg text-on-surface tabular-nums placeholder:text-on-surface-variant focus:border-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            </label>
+            <label class="flex flex-col gap-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Litros</span>
+              <input id="fuel-liters" type="number" min="0.01" step="0.01" placeholder="42.45" inputmode="decimal" class="w-full rounded-DEFAULT border border-outline bg-surface px-md py-md font-body text-body-lg text-on-surface tabular-nums placeholder:text-on-surface-variant focus:border-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            </label>
+          </div>
+
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Posto ou observação (opcional)</span>
+            <textarea id="fuel-note" rows="2" placeholder="Ex.: Gasolina aditivada · Posto Shell" class="w-full rounded-DEFAULT border border-outline bg-surface px-md py-md font-body text-body-lg text-on-surface placeholder:text-on-surface-variant focus:border-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary"></textarea>
+          </label>
+        </div>
+
+        <p id="fuel-feedback" role="status" class="hidden rounded-DEFAULT bg-accent-container px-md py-sm font-body text-body-md text-on-accent-container"></p>
+
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full py-md min-h-12 rounded-md bg-primary text-on-primary font-label text-label-lg shadow-md transition-transform duration-state-change hover:opacity-95 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary">
+          <span data-design-text-token="label-lg">Salvar abastecimento</span>
+        </button>
+      </form>
+    </main>
+
+  </div>
+
+  <script src="../giro-demo-state.js"></script>
+  <script>
+    (function () {
+      var vehicle = GiroDemoState.readVehicle({ brand: 'Volkswagen', model: 'T-Cross' });
+      var current = GiroDemoState.readCurrentKm(48500);
+      document.getElementById('vehicle-label').textContent = vehicle.brand + ' ' + vehicle.model;
+      document.getElementById('current-km').textContent = current.toLocaleString('pt-BR') + ' km';
+      document.getElementById('fuel-km').value = current;
+
+      var priceEl = document.getElementById('fuel-price');
+      var totalEl = document.getElementById('fuel-total');
+      var litersEl = document.getElementById('fuel-liters');
+      priceEl.value = GiroDemoState.readLastFuelPrice(5.89);
+
+      function syncFromTotal() {
+        var price = Number(priceEl.value);
+        var total = Number(totalEl.value);
+        if (price > 0 && total > 0) litersEl.value = (total / price).toFixed(2);
+      }
+
+      function syncFromLiters() {
+        var price = Number(priceEl.value);
+        var liters = Number(litersEl.value);
+        if (price > 0 && liters > 0) totalEl.value = (liters * price).toFixed(2);
+      }
+
+      totalEl.addEventListener('input', syncFromTotal);
+      litersEl.addEventListener('input', syncFromLiters);
+      priceEl.addEventListener('input', function () {
+        if (totalEl.value) syncFromTotal();
+        else if (litersEl.value) syncFromLiters();
+      });
+
+      document.getElementById('fuel-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var km = Number(document.getElementById('fuel-km').value);
+        var price = Number(priceEl.value);
+        var total = Number(totalEl.value);
+        var liters = Number(litersEl.value);
+        var dateStr = document.getElementById('fuel-date').value || '2026-12-08';
+        var note = document.getElementById('fuel-note').value.trim();
+
+        if (!Number.isFinite(km) || km < 0 || !Number.isFinite(price) || price <= 0) return;
+        GiroDemoState.saveLastFuelPrice(price);
+        GiroDemoState.raiseCurrentKm(km);
+
+        var amount = Number.isFinite(total) && total > 0
+          ? total
+          : (Number.isFinite(liters) && liters > 0 ? Number((liters * price).toFixed(2)) : 0);
+        var parts = dateStr.split('-');
+        var formattedDate = parts.length === 3 ? (parts[2] + '/' + parts[1] + '/' + parts[0]) : dateStr;
+        var detail = formattedDate + ' · ' + km.toLocaleString('pt-BR') + ' km';
+        if (note) detail += ' · ' + note;
+
+        GiroDemoState.addRecord({
+          id: 'fuel-' + Date.now(),
+          category: 'realizadas',
+          kind: 'abastecimento',
+          title: 'Abastecimento',
+          subtitle: detail,
+          amount: amount,
+          date: dateStr,
+          km: km
+        });
+
+        window.location.href = '../giro_hist_rico/code.html';
+      });
+    })();
+  </script>
+</body></html>

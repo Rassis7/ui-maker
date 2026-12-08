@@ -1,0 +1,389 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Giro — Histórico</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#173B4D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E3F3FF',
+        'on-primary-container': '#173B4D',
+        'secondary': '#287CA5',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E4F3FF',
+        'on-secondary-container': '#0E3446',
+        'accent': '#32B67A',
+        'on-accent': '#0D2B1D',
+        'accent-container': '#E7F7EF',
+        'on-accent-container': '#145336',
+        'warning': '#E8A63A',
+        'on-warning': '#202A32',
+        'warning-container': '#FEF5E5',
+        'on-warning-container': '#6E4706',
+        'danger': '#D95D5D',
+        'on-danger': '#171F25',
+        'danger-container': '#FBECEC',
+        'on-danger-container': '#7A1F1F',
+        'background': '#F5F7F9',
+        'on-background': '#202A32',
+        'surface': '#FFFFFF',
+        'on-surface': '#202A32',
+        'on-surface-variant': '#5A6570',
+        'surface-container-low': '#F5F7F9',
+        'surface-container': '#EFF1F3',
+        'surface-container-high': '#E6EBEF',
+        'neutral-container': '#EFF1F3',
+        'on-neutral-container': '#444749',
+        'outline': '#E6EBEF',
+        'outline-strong': '#C2C7CC',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'section': '28px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'metric': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'metric-lg': ['22px', { lineHeight: '26px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'metric-md': ['16px', { lineHeight: '20px', letterSpacing: '-0.2px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased">
+  <div id="app-shell" class="min-h-screen w-full max-w-[390px] mx-auto bg-background flex flex-col relative" data-stitch-vh="min-h-screen===min-h-screen">
+
+    <main class="flex-1 flex flex-col gap-lg px-page-margin pt-lg pb-lg">
+
+      <!-- Cabeçalho -->
+      <header class="flex items-center justify-between gap-md">
+        <div class="flex flex-col">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Histórico</h1>
+          <p id="history-vehicle-subtitle" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Cuidados e gastos do T-Cross</p>
+        </div>
+        <a href="../giro_registrar_manuten_o/code.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-xs px-md py-sm min-h-[40px] rounded-md bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change hover:opacity-95">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+          <span data-design-text-token="label-md">Registrar</span>
+        </a>
+      </header>
+
+      <!-- Resumo de gastos -->
+      <section aria-label="Resumo financeiro">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface rounded-xl border border-outline p-lg flex flex-col gap-md shadow-sm">
+          <div class="grid grid-cols-2 gap-md">
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Gastos neste mês</span>
+              <span id="month-spend" data-design-text-token="metric-lg" class="font-headline text-metric-lg text-on-surface tabular-nums">R$ 680,00</span>
+            </div>
+            <div class="flex flex-col gap-xs border-l border-outline pl-md">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Gastos no ano</span>
+              <span id="year-spend" data-design-text-token="metric-lg" class="font-headline text-metric-lg text-primary tabular-nums">R$ 2.450,00</span>
+            </div>
+          </div>
+
+          <div class="pt-sm border-t border-outline flex flex-col gap-xs">
+            <div class="flex items-end justify-between gap-sm h-12 pt-xs" aria-label="Evolução mensal">
+              <div class="flex-1 flex justify-center"><div class="w-full max-w-[28px] h-4 rounded-sm bg-surface-container-high"></div></div>
+              <div class="flex-1 flex justify-center"><div class="w-full max-w-[28px] h-6 rounded-sm bg-surface-container-high"></div></div>
+              <div class="flex-1 flex justify-center"><div class="w-full max-w-[28px] h-3 rounded-sm bg-surface-container-high"></div></div>
+              <div class="flex-1 flex justify-center"><div class="w-full max-w-[28px] h-7 rounded-sm bg-surface-container-high"></div></div>
+              <div class="flex-1 flex justify-center"><div class="w-full max-w-[28px] h-5 rounded-sm bg-surface-container-high"></div></div>
+              <div class="flex-1 flex justify-center"><div class="w-full max-w-[28px] h-9 rounded-sm bg-secondary"></div></div>
+            </div>
+            <div class="flex items-center justify-between text-on-surface-variant font-label text-label-sm">
+              <span>Jul</span><span>Ago</span><span>Set</span><span>Out</span><span>Nov</span><span class="text-primary">Dez</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Filtros -->
+      <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+        <div role="tablist" aria-label="Filtrar manutenções" class="grid grid-cols-3 p-xs rounded-DEFAULT bg-surface-container gap-xs">
+          <button type="button" role="tab" aria-selected="true" onclick="filterItems(&#39;todas&#39;, this)" class="filter-tab py-sm rounded-sm bg-surface text-primary shadow-sm font-label text-label-md">Todas</button>
+          <button type="button" role="tab" aria-selected="false" onclick="filterItems(&#39;proximas&#39;, this)" class="filter-tab py-sm rounded-sm text-on-surface-variant font-label text-label-md">Próximas</button>
+          <button type="button" role="tab" aria-selected="false" onclick="filterItems(&#39;realizadas&#39;, this)" class="filter-tab py-sm rounded-sm text-on-surface-variant font-label text-label-md">Realizadas</button>
+        </div>
+      </div>
+
+      <!-- Lista de manutenções -->
+      <section id="history-list" aria-label="Lista de manutenções" class="flex flex-col gap-sm">
+        <div data-category="proximas" class="history-item bg-surface rounded-lg border border-outline p-md flex items-center justify-between gap-md">
+          <div class="flex items-center gap-md">
+            <div class="w-9 h-9 rounded-DEFAULT bg-warning-container text-on-warning-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">oil_barrel</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Troca de óleo</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums">Próxima em 1.500 km</span>
+            </div>
+          </div>
+          <span class="px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm shrink-0">Próxima</span>
+        </div>
+
+        <div data-category="proximas" class="history-item bg-surface rounded-lg border border-outline p-md flex items-center justify-between gap-md">
+          <div class="flex items-center gap-md">
+            <div class="w-9 h-9 rounded-DEFAULT bg-neutral-container text-on-neutral-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">air</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Filtro de ar</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Sem histórico cadastrado</span>
+            </div>
+          </div>
+          <span class="px-sm py-xs rounded-full bg-neutral-container text-on-neutral-container font-label text-label-sm shrink-0">Sem registro</span>
+        </div>
+
+        <div data-category="realizadas" role="link" tabindex="0" onclick="openMaintenance(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMaintenance(this)}" class="history-item cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary bg-surface rounded-lg border border-outline p-md flex items-center justify-between gap-md">
+          <div class="flex items-center gap-md">
+            <div class="w-9 h-9 rounded-DEFAULT bg-accent-container text-on-accent-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Pastilhas dianteiras</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums">04/12/2026 · 48.200 km</span>
+            </div>
+          </div>
+          <span class="font-metric text-metric-md text-on-surface tabular-nums shrink-0">R$ 680,00</span>
+        </div>
+
+        <div data-category="realizadas" role="link" tabindex="0" onclick="openMaintenance(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMaintenance(this)}" class="history-item cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary bg-surface rounded-lg border border-outline p-md flex items-center justify-between gap-md">
+          <div class="flex items-center gap-md">
+            <div class="w-9 h-9 rounded-DEFAULT bg-accent-container text-on-accent-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Revisão 40.000 km</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums">12/08/2026 · 41.200 km</span>
+            </div>
+          </div>
+          <span class="font-metric text-metric-md text-on-surface tabular-nums shrink-0">R$ 1.120,00</span>
+        </div>
+
+        <div data-category="realizadas" role="link" tabindex="0" onclick="openMaintenance(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMaintenance(this)}" class="history-item cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary bg-surface rounded-lg border border-outline p-md flex items-center justify-between gap-md">
+          <div class="flex items-center gap-md">
+            <div class="w-9 h-9 rounded-DEFAULT bg-accent-container text-on-accent-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Alinhamento e balanceamento</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums">15/03/2026 · 34.500 km</span>
+            </div>
+          </div>
+          <span class="font-metric text-metric-md text-on-surface tabular-nums shrink-0">R$ 650,00</span>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Tab Navigation Bar -->
+    <nav data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" aria-label="Navegação principal" class="sticky bottom-0 w-full z-30 bg-surface border-t border-outline pt-sm pb-xs">
+      <div class="grid grid-cols-3 px-sm pb-xs">
+        <a href="../giro_dashboard_variante_2/code.html" class="flex flex-col items-center justify-center gap-xs py-xs text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Início</span>
+        </a>
+
+        <a href="../giro_hist_rico/code.html" aria-current="page" class="flex flex-col items-center justify-center gap-xs py-xs text-secondary">
+          <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">history</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Histórico</span>
+        </a>
+
+        <a href="../giro_garagem/code.html" class="flex flex-col items-center justify-center gap-xs py-xs text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">directions_car</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Garagem</span>
+        </a>
+      </div>
+      <div class="w-28 h-1 rounded-full bg-outline-strong mx-auto mt-xs mb-xs" aria-hidden="true"></div>
+    </nav>
+
+  </div>
+
+  <script src="../giro-demo-state.js"></script>
+  <script>
+    function openMaintenance(card) {
+      var rec = card._record;
+      if (!rec) {
+        var subtitle = card.querySelector('.text-on-surface-variant').textContent;
+        var date = subtitle.match(/\b(\d{2})\/(\d{2})\/(\d{4})\b/);
+        var km = subtitle.match(/([\d.]+)\s*km/i);
+        var amount = card.querySelector('.text-metric-md').textContent.replace(/[^\d,.-]/g, '').replace(/\./g, '').replace(',', '.');
+        rec = {
+          kind: 'manutencao',
+          title: card.querySelector('.text-title-md').textContent,
+          date: date ? date[3] + '-' + date[2] + '-' + date[1] : '',
+          km: km ? Number(km[1].replace(/\./g, '')) : '',
+          amount: Number(amount) || 0
+        };
+      }
+      sessionStorage.setItem('giro.demo.selectedMaintenance', JSON.stringify(rec));
+      window.location.href = '../giro_registrar_manuten_o/code.html';
+    }
+
+    function createHistoryCard(rec) {
+      var card = document.createElement('div');
+      card.setAttribute('data-category', rec.category === 'proximas' ? 'proximas' : 'realizadas');
+      card.className = 'history-item bg-surface rounded-lg border border-outline p-md flex items-center justify-between gap-md';
+      if (rec.category !== 'proximas' && rec.kind === 'manutencao') {
+        card.setAttribute('role', 'link');
+        card.tabIndex = 0;
+        card.classList.add('cursor-pointer', 'focus-visible:outline', 'focus-visible:outline-2', 'focus-visible:outline-secondary');
+        card.addEventListener('click', function() { openMaintenance(card); });
+        card.addEventListener('keydown', function(event) {
+          if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openMaintenance(card); }
+        });
+        card._record = rec;
+      }
+
+      var left = document.createElement('div');
+      left.className = 'flex items-center gap-md min-w-0';
+
+      var iconWrap = document.createElement('div');
+      var isUpcoming = rec.category === 'proximas';
+      iconWrap.className = 'w-9 h-9 rounded-DEFAULT flex items-center justify-center shrink-0 ' +
+        (isUpcoming ? 'bg-warning-container text-on-warning-container' : 'bg-accent-container text-on-accent-container');
+
+      var icon = document.createElement('span');
+      icon.className = 'material-symbols-outlined text-title-lg';
+      icon.setAttribute('aria-hidden', 'true');
+      if (isUpcoming) {
+        icon.textContent = 'schedule';
+      } else {
+        icon.textContent = rec.kind === 'abastecimento' ? 'local_gas_station' : 'check_circle';
+        if (rec.kind !== 'abastecimento') icon.style.fontVariationSettings = "'FILL' 1";
+      }
+      iconWrap.appendChild(icon);
+
+      var textCol = document.createElement('div');
+      textCol.className = 'flex flex-col min-w-0';
+      var titleEl = document.createElement('span');
+      titleEl.className = 'font-title text-title-md text-on-surface truncate';
+      titleEl.textContent = rec.title;
+      var subEl = document.createElement('span');
+      subEl.className = 'font-body text-body-md text-on-surface-variant tabular-nums truncate';
+      subEl.textContent = rec.subtitle || '';
+      textCol.appendChild(titleEl);
+      textCol.appendChild(subEl);
+      left.appendChild(iconWrap);
+      left.appendChild(textCol);
+      card.appendChild(left);
+
+      var right = document.createElement('span');
+      right.className = isUpcoming
+        ? 'px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm shrink-0'
+        : 'font-metric text-metric-md text-on-surface tabular-nums shrink-0';
+      right.textContent = isUpcoming
+        ? 'Próxima'
+        : (Number(rec.amount) > 0 ? Number(rec.amount).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) : 'Registrado');
+      card.appendChild(right);
+      return card;
+    }
+
+    (function hydrateHistory() {
+      var vehicle = GiroDemoState.readVehicle({ brand: 'Volkswagen', model: 'T-Cross' });
+      document.getElementById('history-vehicle-subtitle').textContent = 'Cuidados e gastos do ' + vehicle.model;
+
+      var listEl = document.getElementById('history-list');
+      var extraMonth = 0;
+      var extraYear = 0;
+      GiroDemoState.readRecords().forEach(function(rec) {
+        listEl.insertBefore(createHistoryCard(rec), listEl.firstChild);
+        if (rec.category !== 'proximas' && Number(rec.amount) > 0) {
+          extraYear += Number(rec.amount);
+          if (String(rec.date || '').indexOf('2026-12') === 0) extraMonth += Number(rec.amount);
+        }
+      });
+      document.getElementById('month-spend').textContent = (680 + extraMonth).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+      document.getElementById('year-spend').textContent = (2450 + extraYear).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    })();
+
+    function filterItems(cat, btn) {
+      document.querySelectorAll('.filter-tab').forEach(function(t) {
+        t.className = 'filter-tab py-sm rounded-sm text-on-surface-variant font-label text-label-md';
+        t.setAttribute('aria-selected', 'false');
+      });
+      btn.className = 'filter-tab py-sm rounded-sm bg-surface text-primary shadow-sm font-label text-label-md';
+      btn.setAttribute('aria-selected', 'true');
+      document.querySelectorAll('.history-item').forEach(function(item) {
+        if (cat === 'todas' || item.getAttribute('data-category') === cat) {
+          item.removeAttribute('hidden');
+        } else {
+          item.setAttribute('hidden', '');
+        }
+      });
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,13 @@
+{
+  "giro_onboarding": { "x": 0, "y": 0, "w": 390, "h": 844 },
+  "giro_acesso_e_cadastro": { "x": 520, "y": 0, "w": 390, "h": 844 },
+  "giro_cadastro_do_ve_culo": { "x": 1040, "y": 0, "w": 390, "h": 844 },
+  "giro_verificacao_de_conta": { "x": 1560, "y": 0, "w": 390, "h": 844 },
+  "giro_cadastrar_abastecimento": { "x": 0, "y": 1000, "w": 390, "h": 844 },
+  "giro_cadastro_conclu_do": { "x": 520, "y": 1000, "w": 390, "h": 844 },
+  "giro_dashboard_variante_2": { "x": 1040, "y": 1000, "w": 390, "h": 844 },
+  "giro_garagem": { "x": 1560, "y": 1000, "w": 390, "h": 844 },
+  "giro_hist_rico": { "x": 0, "y": 2000, "w": 390, "h": 844 },
+  "giro_registrar_manuten_o": { "x": 520, "y": 2000, "w": 390, "h": 844 },
+  "giro_proposta_de_logotipo": { "x": 1040, "y": 2000, "w": 390, "h": 844 }
+}

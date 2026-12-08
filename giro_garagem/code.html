@@ -1,0 +1,255 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Giro — Garagem</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#173B4D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E3F3FF',
+        'on-primary-container': '#173B4D',
+        'secondary': '#287CA5',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E4F3FF',
+        'on-secondary-container': '#0E3446',
+        'accent': '#32B67A',
+        'on-accent': '#0D2B1D',
+        'accent-container': '#E7F7EF',
+        'on-accent-container': '#145336',
+        'warning': '#E8A63A',
+        'on-warning': '#202A32',
+        'warning-container': '#FEF5E5',
+        'on-warning-container': '#6E4706',
+        'danger': '#D95D5D',
+        'on-danger': '#171F25',
+        'danger-container': '#FBECEC',
+        'on-danger-container': '#7A1F1F',
+        'background': '#F5F7F9',
+        'on-background': '#202A32',
+        'surface': '#FFFFFF',
+        'on-surface': '#202A32',
+        'on-surface-variant': '#5A6570',
+        'surface-container-low': '#F5F7F9',
+        'surface-container': '#EFF1F3',
+        'surface-container-high': '#E6EBEF',
+        'neutral-container': '#EFF1F3',
+        'on-neutral-container': '#444749',
+        'outline': '#E6EBEF',
+        'outline-strong': '#C2C7CC',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'section': '28px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'metric': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'metric-lg': ['22px', { lineHeight: '26px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'metric-md': ['16px', { lineHeight: '20px', letterSpacing: '-0.2px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased">
+  <div id="app-shell" class="min-h-screen w-full max-w-[390px] mx-auto bg-background flex flex-col relative" data-stitch-vh="min-h-screen===min-h-screen">
+
+    <main class="flex-1 flex flex-col gap-lg px-page-margin pt-lg pb-lg">
+
+      <!-- Cabeçalho -->
+      <header class="flex items-center justify-between gap-md">
+        <div class="flex flex-col">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Garagem</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Seus veículos cadastrados</p>
+        </div>
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="location.href='../giro_cadastro_do_ve_culo/code.html'" class="inline-flex items-center justify-center gap-xs px-md py-sm min-h-[40px] rounded-md bg-surface text-secondary border border-outline font-label text-label-md transition-colors duration-state-change hover:bg-secondary-container">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+          <span data-design-text-token="label-md">Novo carro</span>
+        </button>
+      </header>
+
+      <!-- Card detalhado do veículo principal -->
+      <section aria-label="Veículo principal">
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface rounded-xl border border-outline overflow-hidden shadow-sm flex flex-col">
+          <div class="relative bg-surface-container-low h-40 w-full overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCeuii9LeVjZRkSMMEDgSUtvuyzlI_JAhlI2MGH97U1q0s_iBCxlnyTEp80uhS0Y83Hvx7kfehz1L7gcXSmPLhFTQu_qGXyAMGjbQakvvElcQCLL-RdQh5TXWSKybpZe6bVBhn0iy--x-EtKqhM0Yel88my8vRVfR5-vA8D95InGra_Y9dRM6gM2wP5EQl8Usgpp7UdK8Ji61uQCZHvssiud7-c8lqV0xNBsihm1_snjWbdgBqj58Q" alt="Volkswagen T-Cross Comfortline 200 TSI 2022" class="w-full h-full object-cover object-center">
+            <div class="absolute top-md left-md">
+              <span data-component-id="badge-primary" data-component-type="badge" data-component-variant="primary" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-primary text-on-primary shadow-sm">
+                <span class="material-symbols-outlined text-label-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Veículo principal</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="p-lg flex flex-col gap-md">
+            <div class="flex items-start justify-between gap-sm">
+              <div class="flex flex-col gap-xs">
+                <h2 id="garage-vehicle-name" data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Volkswagen T-Cross</h2>
+                <p id="garage-vehicle-sub" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Comfortline 200 TSI · Ano 2022</p>
+              </div>
+              <div class="text-right shrink-0">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant block">Hodômetro</span>
+                <span id="km-display" data-design-text-token="metric-md" class="font-metric text-metric-md text-primary tabular-nums">48.500 km</span>
+              </div>
+            </div>
+
+            <!-- Especificações essenciais -->
+            <div class="grid grid-cols-3 gap-sm pt-sm border-t border-outline">
+              <div class="flex flex-col">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Motor</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">1.0 TSI Flex</span>
+              </div>
+              <div class="flex flex-col">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Câmbio</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Automático</span>
+              </div>
+              <div class="flex flex-col">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Placa</span>
+                <span id="garage-vehicle-plate" data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">BRA2E42</span>
+              </div>
+            </div>
+
+            <!-- Referência FIPE ilustrativa -->
+            <div class="pt-sm border-t border-outline flex items-center justify-between gap-sm">
+              <div class="flex flex-col">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Referência FIPE ilustrativa</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">Código 005521-7</span>
+              </div>
+              <span data-design-text-token="metric-md" class="font-metric text-metric-md text-primary tabular-nums">R$ 129.990</span>
+            </div>
+
+            <!-- Ações do veículo -->
+            <div class="pt-sm border-t border-outline grid grid-cols-2 gap-sm">
+              <a href="../giro_registrar_manuten_o/code.html" class="inline-flex items-center justify-center gap-xs px-md py-sm rounded-md bg-primary text-on-primary font-label text-label-md hover:opacity-95 transition-opacity duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">build</span>
+                <span>Manutenção</span>
+              </a>
+              <a href="../giro_cadastrar_abastecimento/code.html" class="inline-flex items-center justify-center gap-xs px-md py-sm rounded-md bg-surface text-secondary border border-outline font-label text-label-md hover:bg-secondary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_gas_station</span>
+                <span>Abastecer</span>
+              </a>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Dica de uso -->
+      <section class="bg-surface rounded-xl border border-outline p-lg flex items-center gap-md">
+        <div class="w-10 h-10 rounded-DEFAULT bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">speed</span>
+        </div>
+        <div class="flex flex-col">
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Mantenha o hodômetro em dia</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">O Giro calcula os próximos cuidados com base na sua quilometragem.</p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Tab Navigation Bar -->
+    <nav data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" aria-label="Navegação principal" class="sticky bottom-0 w-full z-30 bg-surface border-t border-outline pt-sm pb-xs">
+      <div class="grid grid-cols-3 px-sm pb-xs">
+        <a href="../giro_dashboard_variante_2/code.html" class="flex flex-col items-center justify-center gap-xs py-xs text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Início</span>
+        </a>
+
+        <a href="../giro_hist_rico/code.html" class="flex flex-col items-center justify-center gap-xs py-xs text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">history</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Histórico</span>
+        </a>
+
+        <a href="../giro_garagem/code.html" aria-current="page" class="flex flex-col items-center justify-center gap-xs py-xs text-secondary">
+          <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">directions_car</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Garagem</span>
+        </a>
+      </div>
+      <div class="w-28 h-1 rounded-full bg-outline-strong mx-auto mt-xs mb-xs" aria-hidden="true"></div>
+    </nav>
+
+
+  </div>
+
+  <script src="../giro-demo-state.js"></script>
+  <script>
+    (function hydrateGarage() {
+      var vehicle = GiroDemoState.readVehicle({ brand: 'Volkswagen', model: 'T-Cross', version: 'Comfortline 200 TSI', year: '2022', plate: 'BRA2E42' });
+      document.getElementById('garage-vehicle-name').textContent = vehicle.brand + ' ' + vehicle.model;
+      document.getElementById('garage-vehicle-sub').textContent = [vehicle.version, vehicle.year ? ('Ano ' + vehicle.year) : ''].filter(Boolean).join(' · ');
+      document.getElementById('garage-vehicle-plate').textContent = vehicle.plate || 'BRA2E42';
+      document.getElementById('km-display').textContent = GiroDemoState.readCurrentKm(48500).toLocaleString('pt-BR') + ' km';
+    })();
+  </script>
+
+
+</body></html>
