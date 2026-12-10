@@ -2,6 +2,8 @@
 
 Protótipo navegável das telas do app Giro, com uma visão individual das telas, a jornada completa e um fluxo móvel para testar as interações.
 
+> No [confluence](https://pitstoplabs.atlassian.net/wiki/spaces/PL/pages/8224769/UI+Maker) temos um tutorial de como usar as skills para gerar e modificar as telas
+
 # ⚠️🚨 Instalar Superpowers
 
 É necessário ter instalado o superpowers para funcionar a skill `giro-screen-work`  

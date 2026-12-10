@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Giro — Referência do design system</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: "Inter", sans-serif;
+        color: #202a32;
+        background: #f5f7f9;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        padding: 32px 20px 56px;
+        font-size: 15px;
+        line-height: 1.5;
+      }
+
+      main { width: min(100%, 1080px); margin: 0 auto; }
+      h1, h2, h3, p { margin-top: 0; }
+      h1, h2, h3 { font-family: "Manrope", sans-serif; }
+      h1 { margin-bottom: 8px; font-size: 36px; line-height: 42px; letter-spacing: -0.5px; }
+      h2 { margin-bottom: 16px; font-size: 24px; line-height: 30px; letter-spacing: -0.3px; }
+      h3 { margin-bottom: 4px; font-size: 16px; line-height: 22px; }
+      .intro { max-width: 680px; color: #5a6570; }
+      section { margin-top: 32px; }
+      .panel { padding: 20px; border: 1px solid #e6ebef; border-radius: 20px; background: #fff; }
+      .color-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr)); gap: 12px; }
+      .color-card { overflow: hidden; border: 1px solid #e6ebef; border-radius: 12px; background: #fff; }
+      .swatch { min-height: 64px; padding: 8px 12px; display: flex; align-items: end; font: 12px/16px ui-monospace, monospace; }
+      .color-meta { padding: 10px 12px 12px; }
+      .color-meta strong, .color-meta code { display: block; overflow-wrap: anywhere; }
+      .color-meta strong { font-size: 13px; }
+      .color-meta code, code, .value { color: #5a6570; font: 12px/18px ui-monospace, SFMono-Regular, Consolas, monospace; }
+      .type-list { display: grid; gap: 0; }
+      .type-row { display: grid; grid-template-columns: minmax(140px, 1fr) 2fr minmax(210px, 1.4fr); align-items: center; gap: 16px; padding: 14px 0; border-bottom: 1px solid #e6ebef; }
+      .type-row:last-child { border-bottom: 0; }
+      .type-sample { margin: 0; overflow-wrap: anywhere; }
+      .type-label { color: #5a6570; font-size: 12px; }
+      .font-families { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; margin-bottom: 20px; }
+      .font-card { padding: 16px; border-radius: 12px; background: #f5f7f9; }
+      .font-card p { margin: 0; }
+      .font-display { font: 600 24px/30px "Manrope", sans-serif; }
+      .font-body { font: 400 18px/26px "Inter", sans-serif; }
+      .spacing-list { display: grid; gap: 12px; }
+      .spacing-row { display: grid; grid-template-columns: minmax(100px, 140px) minmax(48px, 1fr) minmax(64px, auto); align-items: center; gap: 12px; }
+      .spacing-bar { height: 16px; max-width: 100%; border-radius: 4px; background: #287ca5; }
+      .radius-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr)); gap: 12px; }
+      .radius-item { min-height: 88px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid #e6ebef; background: #f5f7f9; }
+      .radius-item code { overflow-wrap: anywhere; }
+      .note { margin: 0 0 16px; color: #5a6570; font-size: 13px; }
+
+      @media (max-width: 640px) {
+        body { padding: 24px 16px 40px; }
+        h1 { font-size: 28px; line-height: 34px; letter-spacing: -0.4px; }
+        section { margin-top: 24px; }
+        .panel { padding: 16px; }
+        .type-row { grid-template-columns: 1fr; gap: 4px; }
+        .spacing-row { grid-template-columns: minmax(84px, 1fr) minmax(48px, 2fr) auto; gap: 8px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Referência visual do Giro</h1>
+        <p class="intro">Cores, famílias tipográficas, escala de texto, espaçamentos e raios usados nas telas do protótipo. Os valores abaixo vêm da configuração Tailwind compartilhada pelas telas.</p>
+      </header>
+
+      <section aria-labelledby="colors-title">
+        <h2 id="colors-title">Cores</h2>
+        <div class="panel color-grid">
+          <article class="color-card"><div class="swatch" style="background:#173B4D;color:#fff">Aa</div><div class="color-meta"><strong>Primary</strong><code>#173B4D</code></div></article>
+          <article class="color-card"><div class="swatch" style="background:#FFFFFF;color:#202A32">Aa</div><div class="color-meta"><strong>On primary</strong><code>#FFFFFF</code></div></article>
+          <article class="color-card"><div class="swatch" style="background:#E3F3FF;color:#173B4D">Aa</div><div class="color-meta"><strong>Primary container</strong><code>#E3F3FF</code></div></article>
+          <article class="color-card"><div class="swatch" style="background:#173B4D;color:#fff">Aa</div><div class="color-meta"><strong>On primary container</strong><code>#173B4D</code></div></article>
+          <article class="color-card"><div class="swatch" style="background:#287CA5;color:#fff">Aa</div><div class="color-meta"><strong>Secondary</strong><code>#287CA5</code></div></article>
+          <article class="color-card"><div class="swatch" style="background:#FFFFFF;color:#202A32">Aa</div><div class="color-meta"><strong>On secondary</strong><code>#FFFFFF</code></div></article>
+          <article class="color-card"><div class="swatch" style="background:#E4F3FF;color:#0E3446">Aa</div><div class="color-meta"><strong>Secondary container</strong><code>#E4F3FF</code></div></article>
+          <article class="color-card"><div class="swatch" style="background:#0E3446;color:#fff">Aa</div><div class="color-meta"><strong>On secondary container</strong><code>#0E3446</code></div></article>
+          <article class="color-card"><div class="swatch" style="background:#32B67A;color:#0D2B1D">Aa</div><div class="color-meta"><strong>Accent</strong><code>#32B67A</code></div></article>
+          <article class="color-card"><div class="swatch" style="background:#0D2B1D;color:#fff">Aa</div><div class="color-meta"><strong>On accent</strong><code>#0D2B1D</code></div></article>
+          <article class="color-card"><div class="swatch" style="background:#E7F7EF;color:#145336">Aa</div><div class="color-meta"><strong>Accent container</strong><code>#E7F7EF</code></div></article>
+          <article class="color-card"><div class="swatch" style="background:#145336;color:#fff">Aa</div><div class="color-meta"><strong>On accent container</strong><code>#145336</code></div></article>
+          <article class="color-card"><div class="swatch" style="background:#E8A63A;color:#202A32">Aa</div><div class="color-meta"><strong>Warning</strong><code>#E8A63A</code></div></article>
+          <article class="color-card"><div class="swatch" style="background:#202A32;color:#fff">Aa</div><div class="color-meta"><strong>On warning</strong><code>#202A32</code></div></article>
+          <article class="color-card"><div class="swatch" style="background:#FEF5E5;color:#6E4706">Aa</div><div class="color-meta"><strong>Warning container</strong><code>#FEF5E5</code></div></article>
+          <article class="color-card"><div class="swatch" style="background:#6E4706;color:#fff">Aa</div><div class="color-meta"><strong>On warning container</strong><code>#6E4706</code></div></article>
+          <article class="color-card"><div class="swatch" style="background:#D95D5D;color:#171F25">Aa</div><div class="color-meta"><strong>Danger</strong><code>#D95D5D</code></div></article>
+          <article class="color-card"><div class="swatch" style="background:#171F25;color:#fff">Aa</div><div class="color-meta"><strong>On danger</strong><code>#171F25</code></div></article>
+          <article class="color-card"><div class="swatch" style="background:#FBECEC;color:#7A1F1F">Aa</div><div class="color-meta"><strong>Danger container</strong><code>#FBECEC</code></div></article>
+          <article class="color-card"><div class="swatch" style="background:#7A1F1F;color:#fff">Aa</div><div class="color-meta"><strong>On danger container</strong><code>#7A1F1F</code></div></article>
+          <article class="color-card"><div class="swatch" style="background:#F5F7F9;color:#202A32">Aa</div><div class="color-meta"><strong>Background</strong><code>#F5F7F9</code></div></article>
+          <article class="color-card"><div class="swatch" style="background:#202A32;color:#fff">Aa</div><div class="color-meta"><strong>On background</strong><code>#202A32</code></div></article>
+          <article class="color-card"><div class="swatch" style="background:#FFFFFF;color:#202A32">Aa</div><div class="color-meta"><strong>Surface</strong><code>#FFFFFF</code></div></article>
+          <article class="color-card"><div class="swatch" style="background:#202A32;color:#fff">Aa</div><div class="color-meta"><strong>On surface</strong><code>#202A32</code></div></article>
+          <article class="color-card"><div class="swatch" style="background:#5A6570;color:#fff">Aa</div><div class="color-meta"><strong>On surface variant</strong><code>#5A6570</code></div></article>
+          <article class="color-card"><div class="swatch" style="background:#F5F7F9;color:#202A32">Aa</div><div class="color-meta"><strong>Surface container low</strong><code>#F5F7F9</code></div></article>
+          <article class="color-card"><div class="swatch" style="background:#EFF1F3;color:#202A32">Aa</div><div class="color-meta"><strong>Surface container</strong><code>#EFF1F3</code></div></article>
+          <article class="color-card"><div class="swatch" style="background:#E6EBEF;color:#202A32">Aa</div><div class="color-meta"><strong>Surface container high</strong><code>#E6EBEF</code></div></article>
+          <article class="color-card"><div class="swatch" style="background:#EFF1F3;color:#202A32">Aa</div><div class="color-meta"><strong>Neutral container</strong><code>#EFF1F3</code></div></article>
+          <article class="color-card"><div class="swatch" style="background:#444749;color:#fff">Aa</div><div class="color-meta"><strong>On neutral container</strong><code>#444749</code></div></article>
+          <article class="color-card"><div class="swatch" style="background:#E6EBEF;color:#202A32">Aa</div><div class="color-meta"><strong>Outline</strong><code>#E6EBEF</code></div></article>
+          <article class="color-card"><div class="swatch" style="background:#C2C7CC;color:#202A32">Aa</div><div class="color-meta"><strong>Outline strong</strong><code>#C2C7CC</code></div></article>
+        </div>
+      </section>
+
+      <section aria-labelledby="type-title">
+        <h2 id="type-title">Tipografia</h2>
+        <div class="panel">
+          <div class="font-families">
+            <div class="font-card"><h3>Display e títulos</h3><p class="font-display">Manrope · 600–700</p><code>"Manrope", sans-serif</code></div>
+            <div class="font-card"><h3>Texto, rótulos e métricas</h3><p class="font-body">Inter · 400–700</p><code>"Inter", sans-serif</code></div>
+          </div>
+          <div class="type-list" aria-label="Escala tipográfica">
+            <div class="type-row"><strong>display-lg</strong><p class="type-sample" style="font:700 36px/42px Manrope,sans-serif;letter-spacing:-.5px">Seu veículo, sempre em dia.</p><span class="type-label">36px / 42px · 700 · −0.5px</span></div>
+            <div class="type-row"><strong>display-lg-mobile</strong><p class="type-sample" style="font:700 28px/34px Manrope,sans-serif;letter-spacing:-.4px">Seu veículo, sempre em dia.</p><span class="type-label">28px / 34px · 700 · −0.4px</span></div>
+            <div class="type-row"><strong>headline-lg</strong><p class="type-sample" style="font:700 24px/30px Manrope,sans-serif;letter-spacing:-.3px">Próxima manutenção</p><span class="type-label">24px / 30px · 700 · −0.3px</span></div>
+            <div class="type-row"><strong>headline-md</strong><p class="type-sample" style="font:700 20px/26px Manrope,sans-serif;letter-spacing:-.2px">Próxima manutenção</p><span class="type-label">20px / 26px · 700 · −0.2px</span></div>
+            <div class="type-row"><strong>title-lg</strong><p class="type-sample" style="font:600 18px/24px Inter,sans-serif;letter-spacing:-.1px">Dados do veículo</p><span class="type-label">18px / 24px · 600 · −0.1px</span></div>
+            <div class="type-row"><strong>title-md</strong><p class="type-sample" style="font:600 15px/20px Inter,sans-serif">Dados do veículo</p><span class="type-label">15px / 20px · 600 · 0px</span></div>
+            <div class="type-row"><strong>body-lg</strong><p class="type-sample" style="font:400 15px/22px Inter,sans-serif">Acompanhe os cuidados do seu veículo.</p><span class="type-label">15px / 22px · 400 · 0px</span></div>
+            <div class="type-row"><strong>body-md</strong><p class="type-sample" style="font:400 13px/18px Inter,sans-serif">Acompanhe os cuidados do seu veículo.</p><span class="type-label">13px / 18px · 400 · 0px</span></div>
+            <div class="type-row"><strong>label-lg</strong><p class="type-sample" style="font:600 14px/20px Inter,sans-serif">Salvar veículo</p><span class="type-label">14px / 20px · 600 · 0px</span></div>
+            <div class="type-row"><strong>label-md</strong><p class="type-sample" style="font:600 12px/16px Inter,sans-serif;letter-spacing:.1px">Salvar veículo</p><span class="type-label">12px / 16px · 600 · 0.1px</span></div>
+            <div class="type-row"><strong>label-sm</strong><p class="type-sample" style="font:500 11px/14px Inter,sans-serif;letter-spacing:.2px">SALVO HÁ POUCO</p><span class="type-label">11px / 14px · 500 · 0.2px</span></div>
+            <div class="type-row"><strong>metric-lg</strong><p class="type-sample" style="font:700 22px/26px Inter,sans-serif;letter-spacing:-.3px">12.450 km</p><span class="type-label">22px / 26px · 700 · −0.3px</span></div>
+            <div class="type-row"><strong>metric-md</strong><p class="type-sample" style="font:700 16px/20px Inter,sans-serif;letter-spacing:-.2px">12.450 km</p><span class="type-label">16px / 20px · 700 · −0.2px</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="spacing-title">
+        <h2 id="spacing-title">Espaçamento</h2>
+        <div class="panel spacing-list">
+          <div class="spacing-row"><strong>xs</strong><div class="spacing-bar" style="width:4px"></div><code>4px</code></div>
+          <div class="spacing-row"><strong>sm</strong><div class="spacing-bar" style="width:8px"></div><code>8px</code></div>
+          <div class="spacing-row"><strong>md</strong><div class="spacing-bar" style="width:12px"></div><code>12px</code></div>
+          <div class="spacing-row"><strong>lg</strong><div class="spacing-bar" style="width:16px"></div><code>16px</code></div>
+          <div class="spacing-row"><strong>xl</strong><div class="spacing-bar" style="width:20px"></div><code>20px</code></div>
+          <div class="spacing-row"><strong>2xl</strong><div class="spacing-bar" style="width:24px"></div><code>24px</code></div>
+          <div class="spacing-row"><strong>section</strong><div class="spacing-bar" style="width:28px"></div><code>28px</code></div>
+          <div class="spacing-row"><strong>page-margin</strong><div class="spacing-bar" style="width:20px"></div><code>20px</code></div>
+        </div>
+      </section>
+
+      <section aria-labelledby="radius-title">
+        <h2 id="radius-title">Raios de borda</h2>
+        <p class="note">Escala configurada e usada pelas telas do protótipo.</p>
+        <div class="panel radius-list">
+          <div class="radius-item" style="border-radius:8px"><strong>sm</strong><code>8px</code></div>
+          <div class="radius-item" style="border-radius:12px"><strong>default</strong><code>12px</code></div>
+          <div class="radius-item" style="border-radius:14px"><strong>md</strong><code>14px</code></div>
+          <div class="radius-item" style="border-radius:16px"><strong>lg</strong><code>16px</code></div>
+          <div class="radius-item" style="border-radius:20px"><strong>xl</strong><code>20px</code></div>
+          <div class="radius-item" style="border-radius:9999px"><strong>full</strong><code>9999px</code></div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

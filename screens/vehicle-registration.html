@@ -234,7 +234,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var plate = document.getElementById('input-placa').value.trim().toUpperCase();
       GiroDemoState.saveVehicle({ brand: brand, model: model, version: '', year: year, plate: plate || 'BRA2E42' });
       if (Number.isFinite(km) && km >= 0) GiroDemoState.raiseCurrentKm(km);
-      window.location.href = 'registration-complete.html';
+      window.location.href = 'insurance-registration.html';
     }
     document.getElementById('input-km').value = GiroDemoState.readCurrentKm(48500);
     updateSummary();

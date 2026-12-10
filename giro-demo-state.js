@@ -4,6 +4,7 @@
     price: "giro.demo.lastFuelPrice",
     records: "giro.demo.records",
     vehicle: "giro.demo.vehicle",
+    insurance: "giro.demo.insurance",
   };
 
   function read(key, fallback) {
@@ -64,6 +65,12 @@
     saveVehicle: function (vehicle) {
       if (!vehicle || !vehicle.brand || !vehicle.model) return;
       writeJson(keys.vehicle, vehicle);
+    },
+    readInsurance: function () {
+      return readJson(keys.insurance, null);
+    },
+    saveInsurance: function (insurance) {
+      writeJson(keys.insurance, insurance);
     },
   };
 })(window);
